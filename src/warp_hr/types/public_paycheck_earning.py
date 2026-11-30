@@ -1,7 +1,5 @@
 # File generated from our OpenAPI spec by Scalar. See README.md for details.
 
-from __future__ import annotations
-
 from typing import Optional
 from typing_extensions import Literal
 
@@ -13,45 +11,22 @@ from .public_hourly_rate import PublicHourlyRate
 from .public_payroll_currency import PublicPayrollCurrency
 from .public_payroll_money_amount import PublicPayrollMoneyAmount
 
-__all__ = [
-    "PublicPaycheckEarning",
-    "Amount",
-    "AmountCurrency",
-    "SourceRate",
-    "SourceRateAmount",
-    "SourceRateAmountCurrency",
-]
-
-
-class SourceRateAmountCurrency(BaseModel):
-    pass
-
-
-class SourceRateAmount(BaseModel):
-    amount: int
-    """minor units — cents, e.g. 2345 for $23.45"""
-
-    currency: SourceRateAmountCurrency
-
-    display: str
-    """The server-formatted display string for the amount in its currency."""
+__all__ = ["PublicPaycheckEarning", "Amount", "SourceRate"]
 
 
 class SourceRate(BaseModel):
-    amount: SourceRateAmount
+    amount: PublicPayrollMoneyAmount
+    """The compensation rate amount before pay-period proration."""
 
     basis: Literal["yearly", "monthly", "weekly", "hourly"]
-
-
-class AmountCurrency(BaseModel):
-    pass
 
 
 class Amount(BaseModel):
     amount: int
     """minor units — cents, e.g. 2345 for $23.45"""
 
-    currency: AmountCurrency
+    currency: PublicPayrollCurrency
+    """The ISO 4217 currency of this amount."""
 
     display: str
     """The server-formatted display string for the amount in its currency."""

@@ -1,7 +1,5 @@
 # File generated from our OpenAPI spec by Scalar. See README.md for details.
 
-from __future__ import annotations
-
 from typing import Optional
 
 from pydantic import Field as FieldInfo
@@ -16,108 +14,7 @@ from .public_pay_period import PublicPayPeriod
 from .public_pay_frequency import PublicPayFrequency
 from .public_funding_payroll_totals import PublicFundingPayrollTotals
 
-__all__ = [
-    "PublicPayrollSummary",
-    "Type",
-    "Subtype",
-    "Status",
-    "FundingCurrency",
-    "PayPeriod",
-    "Totals",
-    "TotalsNetPay",
-    "TotalsWorkerTaxes",
-    "TotalsEmployerTaxes",
-    "TotalsTotalCost",
-]
-
-
-class TotalsTotalCost(BaseModel):
-    amount: int
-    """minor units — cents, e.g. 2345 for $23.45"""
-
-    display: str
-    """The server-formatted display string for the amount in its currency."""
-
-
-class TotalsEmployerTaxes(BaseModel):
-    amount: int
-    """minor units — cents, e.g. 2345 for $23.45"""
-
-    display: str
-    """The server-formatted display string for the amount in its currency."""
-
-
-class TotalsWorkerTaxes(BaseModel):
-    amount: int
-    """minor units — cents, e.g. 2345 for $23.45"""
-
-    display: str
-    """The server-formatted display string for the amount in its currency."""
-
-
-class TotalsNetPay(BaseModel):
-    amount: int
-    """minor units — cents, e.g. 2345 for $23.45"""
-
-    display: str
-    """The server-formatted display string for the amount in its currency."""
-
-
-class Totals(BaseModel):
-    gross_pay: object = FieldInfo(alias="grossPay")
-    """Gross earnings before worker taxes, deductions, and benefit contributions. Reimbursements are reported separately."""
-
-    net_pay: Optional[TotalsNetPay] = FieldInfo(alias="netPay", default=None)
-    """The provider-calculated amount to send for workers: gross pay plus reimbursements, less worker taxes, deductions, and benefit contributions. It excludes payment execution fees and may differ from recomputed totals because of provider and FX rounding. Null when any paycheck net pay is not yet known."""
-
-    reimbursements: object
-    """Amounts reimbursed to workers in addition to gross pay. Reimbursements increase net pay and employer cost."""
-
-    worker_taxes: TotalsWorkerTaxes = FieldInfo(alias="workerTaxes")
-    """Payroll taxes withheld from worker pay, reducing net pay."""
-
-    employer_taxes: TotalsEmployerTaxes = FieldInfo(alias="employerTaxes")
-    """Payroll taxes paid by the employer in addition to gross pay."""
-
-    pre_tax_deductions: object = FieldInfo(alias="preTaxDeductions")
-    """Non-benefit amounts deducted from worker pay before taxes, reducing taxable pay and net pay."""
-
-    post_tax_deductions: object = FieldInfo(alias="postTaxDeductions")
-    """Non-benefit amounts deducted from worker pay after taxes, reducing net pay."""
-
-    worker_benefit_contributions: object = FieldInfo(alias="workerBenefitContributions")
-    """Amounts workers pay toward benefits, deducted from their pay."""
-
-    employer_benefit_contributions: object = FieldInfo(alias="employerBenefitContributions")
-    """Amounts the employer pays toward worker benefits in addition to gross pay."""
-
-    transaction_fees: object = FieldInfo(alias="transactionFees")
-    """Banking and transaction fees paid by the employer to fund and pay the payroll."""
-
-    total_cost: TotalsTotalCost = FieldInfo(alias="totalCost")
-    """The employer's total payroll cost: gross pay, reimbursements, employer taxes, employer benefit contributions, and transaction fees."""
-
-
-class PayPeriod(BaseModel):
-    start_date: str = FieldInfo(alias="startDate")
-
-    end_date: str = FieldInfo(alias="endDate")
-
-
-class FundingCurrency(BaseModel):
-    pass
-
-
-class Status(BaseModel):
-    pass
-
-
-class Subtype(BaseModel):
-    pass
-
-
-class Type(BaseModel):
-    pass
+__all__ = ["PublicPayrollSummary"]
 
 
 class PublicPayrollSummary(BaseModel):
@@ -126,17 +23,22 @@ class PublicPayrollSummary(BaseModel):
     id: str
     """The tag of the payroll."""
 
-    type: Type
+    type: PublicPayrollType
+    """Whether this payroll is calculated through US or global payroll."""
 
-    subtype: Subtype
+    subtype: PublicPayrollSubtype
+    """The business purpose of this payroll."""
 
-    status: Status
+    status: PublicPayrollStatus
+    """The current processing status of this payroll."""
 
-    funding_currency: FundingCurrency = FieldInfo(alias="fundingCurrency")
+    funding_currency: PublicPayrollCurrency = FieldInfo(alias="fundingCurrency")
+    """The currency the employer uses to fund the payroll. Every amount in totals uses this currency."""
 
     payday: str
 
-    pay_period: PayPeriod = FieldInfo(alias="payPeriod")
+    pay_period: PublicPayPeriod = FieldInfo(alias="payPeriod")
+    """The inclusive work period covered by this payroll."""
 
     pay_frequency: Optional[PublicPayFrequency] = FieldInfo(alias="payFrequency", default=None)
     """The cadence at which workers are paid."""
@@ -147,4 +49,5 @@ class PublicPayrollSummary(BaseModel):
 
     paycheck_count: int = FieldInfo(alias="paycheckCount")
 
-    totals: Totals
+    totals: PublicFundingPayrollTotals
+    """Employer-facing payroll totals expressed in fundingCurrency."""
