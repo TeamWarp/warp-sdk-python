@@ -14,7 +14,7 @@ from .public_currency_money_amount_10 import PublicCurrencyMoneyAmount10
 from .public_currency_money_amount_11 import PublicCurrencyMoneyAmount11
 from .public_currency_money_amount_12 import PublicCurrencyMoneyAmount12
 
-__all__ = ["PublicPaycheckCurrencyTotals", "Currency", "NetPay", "WorkerTaxes", "EmployerTaxes"]
+__all__ = ["PublicPaycheckCurrencyTotals", "NetPay", "WorkerTaxes", "EmployerTaxes"]
 
 
 class EmployerTaxes(BaseModel):
@@ -41,14 +41,11 @@ class NetPay(BaseModel):
     """The server-formatted display string for the amount in its currency."""
 
 
-class Currency(BaseModel):
-    pass
-
-
 class PublicPaycheckCurrencyTotals(BaseModel):
     """Paycheck category totals in one currency. Every category is present, including zero-valued categories; netPay is null until known."""
 
-    currency: Currency
+    currency: PublicPayrollCurrency
+    """The currency shared by every amount in this totals object."""
 
     gross_pay: PublicCurrencyMoneyAmount7 = FieldInfo(alias="grossPay")
     """Gross earnings before worker taxes, deductions, and benefit contributions. Reimbursements are reported separately."""

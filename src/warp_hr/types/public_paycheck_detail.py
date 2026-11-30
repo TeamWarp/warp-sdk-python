@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from typing import Optional
-from typing_extensions import Literal
 
 from pydantic import Field as FieldInfo
 
@@ -18,117 +17,78 @@ from .public_payroll_currency import PublicPayrollCurrency
 
 __all__ = [
     "PublicPaycheckDetail",
-    "Payroll",
-    "PayrollType",
-    "PayrollSubtype",
-    "PayrollStatus",
-    "PayrollFundingCurrency",
-    "PayrollPayPeriod",
-    "Worker",
-    "Status",
-    "PaymentMethod",
-    "Totals",
-    "TotalsInFundingCurrency",
-    "TotalsInFundingCurrencyCurrency",
-    "TotalsInFundingCurrencyNetPay",
-    "TotalsInFundingCurrencyWorkerTaxes",
-    "TotalsInFundingCurrencyEmployerTaxes",
     "YearToDate",
     "YearToDateTotals",
     "YearToDateTotalsGrossPay",
-    "YearToDateTotalsGrossPayCurrency",
     "YearToDateTotalsNetPay",
-    "YearToDateTotalsNetPayCurrency",
     "YearToDateTotalsWorkerTaxes",
-    "YearToDateTotalsWorkerTaxesCurrency",
     "YearToDateTotalsWorkerBenefitContributions",
-    "YearToDateTotalsWorkerBenefitContributionsCurrency",
     "YearToDateTotalsReimbursements",
-    "YearToDateTotalsReimbursementsCurrency",
     "YearToDateTotalsPostTaxDeductions",
-    "YearToDateTotalsPostTaxDeductionsCurrency",
 ]
-
-
-class YearToDateTotalsPostTaxDeductionsCurrency(BaseModel):
-    pass
 
 
 class YearToDateTotalsPostTaxDeductions(BaseModel):
     amount: int
     """minor units — cents, e.g. 2345 for $23.45"""
 
-    currency: YearToDateTotalsPostTaxDeductionsCurrency
+    currency: PublicPayrollCurrency
+    """The ISO 4217 currency of this amount."""
 
     display: str
     """The server-formatted display string for the amount in its currency."""
-
-
-class YearToDateTotalsReimbursementsCurrency(BaseModel):
-    pass
 
 
 class YearToDateTotalsReimbursements(BaseModel):
     amount: int
     """minor units — cents, e.g. 2345 for $23.45"""
 
-    currency: YearToDateTotalsReimbursementsCurrency
+    currency: PublicPayrollCurrency
+    """The ISO 4217 currency of this amount."""
 
     display: str
     """The server-formatted display string for the amount in its currency."""
-
-
-class YearToDateTotalsWorkerBenefitContributionsCurrency(BaseModel):
-    pass
 
 
 class YearToDateTotalsWorkerBenefitContributions(BaseModel):
     amount: int
     """minor units — cents, e.g. 2345 for $23.45"""
 
-    currency: YearToDateTotalsWorkerBenefitContributionsCurrency
+    currency: PublicPayrollCurrency
+    """The ISO 4217 currency of this amount."""
 
     display: str
     """The server-formatted display string for the amount in its currency."""
-
-
-class YearToDateTotalsWorkerTaxesCurrency(BaseModel):
-    pass
 
 
 class YearToDateTotalsWorkerTaxes(BaseModel):
     amount: int
     """minor units — cents, e.g. 2345 for $23.45"""
 
-    currency: YearToDateTotalsWorkerTaxesCurrency
+    currency: PublicPayrollCurrency
+    """The ISO 4217 currency of this amount."""
 
     display: str
     """The server-formatted display string for the amount in its currency."""
-
-
-class YearToDateTotalsNetPayCurrency(BaseModel):
-    pass
 
 
 class YearToDateTotalsNetPay(BaseModel):
     amount: int
     """minor units — cents, e.g. 2345 for $23.45"""
 
-    currency: YearToDateTotalsNetPayCurrency
+    currency: PublicPayrollCurrency
+    """The ISO 4217 currency of this amount."""
 
     display: str
     """The server-formatted display string for the amount in its currency."""
-
-
-class YearToDateTotalsGrossPayCurrency(BaseModel):
-    pass
 
 
 class YearToDateTotalsGrossPay(BaseModel):
     amount: int
     """minor units — cents, e.g. 2345 for $23.45"""
 
-    currency: YearToDateTotalsGrossPayCurrency
+    currency: PublicPayrollCurrency
+    """The ISO 4217 currency of this amount."""
 
     display: str
     """The server-formatted display string for the amount in its currency."""
@@ -173,153 +133,28 @@ class YearToDate(BaseModel):
     deductions: object
 
 
-class TotalsInFundingCurrencyEmployerTaxes(BaseModel):
-    amount: int
-    """minor units — cents, e.g. 2345 for $23.45"""
-
-    display: str
-    """The server-formatted display string for the amount in its currency."""
-
-
-class TotalsInFundingCurrencyWorkerTaxes(BaseModel):
-    amount: int
-    """minor units — cents, e.g. 2345 for $23.45"""
-
-    display: str
-    """The server-formatted display string for the amount in its currency."""
-
-
-class TotalsInFundingCurrencyNetPay(BaseModel):
-    amount: int
-    """minor units — cents, e.g. 2345 for $23.45"""
-
-    display: str
-    """The server-formatted display string for the amount in its currency."""
-
-
-class TotalsInFundingCurrencyCurrency(BaseModel):
-    pass
-
-
-class TotalsInFundingCurrency(BaseModel):
-    currency: TotalsInFundingCurrencyCurrency
-
-    gross_pay: object = FieldInfo(alias="grossPay")
-    """Gross earnings before worker taxes, deductions, and benefit contributions. Reimbursements are reported separately."""
-
-    net_pay: Optional[TotalsInFundingCurrencyNetPay] = FieldInfo(alias="netPay", default=None)
-    """Calculated net pay after reimbursements, worker taxes, deductions, and benefit contributions. It excludes payment execution fees and may differ from the amount the worker ultimately receives. Null in both calculation and funding currencies until net pay is known in both."""
-
-    reimbursements: object
-    """Amounts reimbursed to the worker in addition to gross pay. Reimbursements increase net pay and employer cost."""
-
-    worker_taxes: TotalsInFundingCurrencyWorkerTaxes = FieldInfo(alias="workerTaxes")
-    """Payroll taxes withheld from the worker's pay, reducing net pay."""
-
-    employer_taxes: TotalsInFundingCurrencyEmployerTaxes = FieldInfo(alias="employerTaxes")
-    """Payroll taxes paid by the employer in addition to gross pay."""
-
-    pre_tax_deductions: object = FieldInfo(alias="preTaxDeductions")
-    """Non-benefit amounts deducted from the worker's pay before taxes, reducing taxable pay and net pay."""
-
-    post_tax_deductions: object = FieldInfo(alias="postTaxDeductions")
-    """Non-benefit amounts deducted from the worker's pay after taxes, reducing net pay."""
-
-    worker_benefit_contributions: object = FieldInfo(alias="workerBenefitContributions")
-    """Amounts the worker pays toward benefits, deducted from their pay."""
-
-    employer_benefit_contributions: object = FieldInfo(alias="employerBenefitContributions")
-    """Amounts the employer pays toward the worker's benefits in addition to gross pay."""
-
-
-class Totals(BaseModel):
-    by_currency: object = FieldInfo(alias="byCurrency")
-
-    in_funding_currency: TotalsInFundingCurrency = FieldInfo(alias="inFundingCurrency")
-
-
-class PaymentMethod(BaseModel):
-    pass
-
-
-class Status(BaseModel):
-    pass
-
-
-class Worker(BaseModel):
-    id: str
-    """The worker id."""
-
-    first_name: str = FieldInfo(alias="firstName")
-    """The worker first name."""
-
-    last_name: str = FieldInfo(alias="lastName")
-    """The worker last name."""
-
-    display_name: str = FieldInfo(alias="displayName")
-
-    worker_type: Literal["us_w2", "us_1099", "global_contractor", "eor_employee"] = FieldInfo(alias="workerType")
-
-
-class PayrollPayPeriod(BaseModel):
-    start_date: str = FieldInfo(alias="startDate")
-
-    end_date: str = FieldInfo(alias="endDate")
-
-
-class PayrollFundingCurrency(BaseModel):
-    pass
-
-
-class PayrollStatus(BaseModel):
-    pass
-
-
-class PayrollSubtype(BaseModel):
-    pass
-
-
-class PayrollType(BaseModel):
-    pass
-
-
-class Payroll(BaseModel):
-    id: str
-    """The tag of the payroll."""
-
-    type: PayrollType
-
-    subtype: PayrollSubtype
-
-    status: PayrollStatus
-
-    funding_currency: PayrollFundingCurrency = FieldInfo(alias="fundingCurrency")
-
-    pay_period: PayrollPayPeriod = FieldInfo(alias="payPeriod")
-
-    pay_frequency: Optional[Literal["weekly", "biweekly", "monthly", "semimonthly", "quarterly", "annually"]] = (
-        FieldInfo(alias="payFrequency", default=None)
-    )
-    """The cadence at which workers are paid."""
-
-
 class PublicPaycheckDetail(BaseModel):
     """A paycheck with currency-specific calculation lines, totals grouped by currency, and authoritative parent-payroll funding-currency totals. Source currencies for expenses, benefits, or other inputs are outside this payroll-calculation resource."""
 
     id: str
     """The tag of the paycheck."""
 
-    payroll: Payroll
+    payroll: PublicPaycheckPayroll
+    """The payroll containing this paycheck."""
 
-    worker: Worker
+    worker: PublicPaycheckWorker
+    """The worker and classification associated with this paycheck."""
 
-    status: Status
+    status: PublicPaycheckStatus
+    """The paycheck's current processing status."""
 
     payday: str
 
-    payment_method: PaymentMethod = FieldInfo(alias="paymentMethod")
+    payment_method: PublicPaycheckPaymentMethod = FieldInfo(alias="paymentMethod")
+    """How this paycheck is intended to be delivered."""
 
-    totals: Totals
+    totals: PublicPaycheckDetailTotals
+    """Category totals grouped by calculation currency and converted to payroll funding currency."""
 
     year_to_date: Optional[YearToDate] = FieldInfo(alias="yearToDate", default=None)
     """Employee YTD amounts for the selected US W-2 paystub. Groups with a nonzero current or YTD amount are included, including historical-only groups with no amount on this paycheck."""
