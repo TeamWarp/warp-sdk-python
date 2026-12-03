@@ -53,6 +53,7 @@ class RetirementPlansResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RetirementPlanListResponse:
         """
         List company retirement plans. Defaults to active plans. A plan whose effectiveEndDate has elapsed is reported and filtered as terminated.
@@ -67,6 +68,7 @@ class RetirementPlansResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RetirementPlanListResponse: Success
@@ -86,6 +88,7 @@ class RetirementPlansResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {
                         "limit": limit,
@@ -112,6 +115,7 @@ class RetirementPlansResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PublicRetirementPlan1:
         """
         Create a retirement plan for a company on the manual or PayKonnect retirement channel.
@@ -124,6 +128,7 @@ class RetirementPlansResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PublicRetirementPlan1
@@ -148,7 +153,11 @@ class RetirementPlansResource(SyncAPIResource):
                 retirement_plan_create_params.RetirementPlanCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PublicRetirementPlan1,
         )
@@ -163,6 +172,7 @@ class RetirementPlansResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PublicRetirementPlan:
         """
         Get a company retirement plan by id, regardless of status.
@@ -173,6 +183,7 @@ class RetirementPlansResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PublicRetirementPlan
@@ -189,7 +200,11 @@ class RetirementPlansResource(SyncAPIResource):
         return self._get(
             path_template("/v1/benefits/retirement_plans/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PublicRetirementPlan,
         )
@@ -207,6 +222,7 @@ class RetirementPlansResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PublicRetirementPlan:
         """
         Update a retirement plan for a company on the manual or PayKonnect retirement channel.
@@ -220,6 +236,7 @@ class RetirementPlansResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PublicRetirementPlan
@@ -244,7 +261,11 @@ class RetirementPlansResource(SyncAPIResource):
                 retirement_plan_update_params.RetirementPlanUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PublicRetirementPlan,
         )
@@ -276,6 +297,7 @@ class AsyncRetirementPlansResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> RetirementPlanListResponse:
         """
         List company retirement plans. Defaults to active plans. A plan whose effectiveEndDate has elapsed is reported and filtered as terminated.
@@ -290,6 +312,7 @@ class AsyncRetirementPlansResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             RetirementPlanListResponse: Success
@@ -309,6 +332,7 @@ class AsyncRetirementPlansResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {
                         "limit": limit,
@@ -335,6 +359,7 @@ class AsyncRetirementPlansResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PublicRetirementPlan1:
         """
         Create a retirement plan for a company on the manual or PayKonnect retirement channel.
@@ -347,6 +372,7 @@ class AsyncRetirementPlansResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PublicRetirementPlan1
@@ -371,7 +397,11 @@ class AsyncRetirementPlansResource(AsyncAPIResource):
                 retirement_plan_create_params.RetirementPlanCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PublicRetirementPlan1,
         )
@@ -386,6 +416,7 @@ class AsyncRetirementPlansResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PublicRetirementPlan:
         """
         Get a company retirement plan by id, regardless of status.
@@ -396,6 +427,7 @@ class AsyncRetirementPlansResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PublicRetirementPlan
@@ -412,7 +444,11 @@ class AsyncRetirementPlansResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/benefits/retirement_plans/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PublicRetirementPlan,
         )
@@ -430,6 +466,7 @@ class AsyncRetirementPlansResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PublicRetirementPlan:
         """
         Update a retirement plan for a company on the manual or PayKonnect retirement channel.
@@ -443,6 +480,7 @@ class AsyncRetirementPlansResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PublicRetirementPlan
@@ -467,7 +505,11 @@ class AsyncRetirementPlansResource(AsyncAPIResource):
                 retirement_plan_update_params.RetirementPlanUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PublicRetirementPlan,
         )

@@ -920,7 +920,8 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
     _client: _HttpxClientT
     _version: str
     _base_url: URL
-    max_retries: int
+    _max_retries: int
+    _max_retries_given: bool
     timeout: Union[float, Timeout, None]
     _strict_response_validation: bool
     _idempotency_header: str | None
@@ -932,14 +933,18 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
         version: str,
         base_url: str | URL,
         _strict_response_validation: bool,
-        max_retries: int = DEFAULT_MAX_RETRIES,
+        max_retries: int | NotGiven = not_given,
         timeout: float | Timeout | None = DEFAULT_TIMEOUT,
         custom_headers: Mapping[str, str | Omit] | None = None,
         custom_query: Mapping[str, object] | None = None,
     ) -> None:
         self._version = version
         self._base_url = self._enforce_trailing_slash(URL(base_url))
-        self.max_retries = max_retries
+        # Whether the caller chose the count rather than inheriting `DEFAULT_MAX_RETRIES`. A method with its
+        # own configured count defers to a chosen one, even one equal to the default (`max_retries=0` must
+        # disable retries when the default is already 0), so this is recorded rather than compared by value.
+        self._max_retries_given = is_given(max_retries)
+        self._max_retries = max_retries if is_given(max_retries) else DEFAULT_MAX_RETRIES
         self.timeout = timeout
         self._custom_headers = custom_headers or {}
         self._custom_query = custom_query or {}
@@ -949,8 +954,20 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
 
         if max_retries is None:  # pyright: ignore[reportUnnecessaryComparison]
             raise TypeError(
-                "max_retries cannot be None. If you want to disable retries, pass `0`; if you want unlimited retries, pass `math.inf` or a very high number; if you want the default behavior, pass `warp_hr.DEFAULT_MAX_RETRIES`"
+                "max_retries cannot be None. If you want to disable retries, pass `0`; if you want unlimited retries, pass `math.inf` or a very high number; if you want the default behavior, leave it out"
             )
+
+    @property
+    def max_retries(self) -> int:
+        """Retries after the first attempt for every request, unless a request sets its own."""
+        return self._max_retries
+
+    @max_retries.setter
+    def max_retries(self, value: int) -> None:
+        # Assigning a count chooses it just as passing one does, so `copy` keeps it and a method's
+        # configured count defers to it.
+        self._max_retries = value
+        self._max_retries_given = True
 
     def _enforce_trailing_slash(self, url: URL) -> URL:
         if url.raw_path.endswith(b"/"):
@@ -1569,8 +1586,9 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
 
     @property
     def user_agent(self) -> str:
-        # A literal rather than `self.__class__.__name__`, so the sync and async clients send the
-        # same product and a subclass cannot change it.
+        # A literal rather than `self.__class__.__name__`, so a subclass cannot change the product
+        # and the async client reads `<Name>Async` rather than its class name `Async<Name>`.
+        # `AsyncAPIClient` overrides this with that async product.
         return f"Warp/Python {self._version}"
 
     @property
@@ -1725,7 +1743,7 @@ class SyncAPIClient(BaseClient[httpx.Client, Stream[Any]]):
         *,
         version: str,
         base_url: str | URL,
-        max_retries: int = DEFAULT_MAX_RETRIES,
+        max_retries: int | NotGiven = not_given,
         timeout: float | Timeout | None | NotGiven = not_given,
         http_client: httpx.Client | None = None,
         custom_headers: Mapping[str, str | Omit] | None = None,
@@ -2378,7 +2396,7 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
         version: str,
         base_url: str | URL,
         _strict_response_validation: bool,
-        max_retries: int = DEFAULT_MAX_RETRIES,
+        max_retries: int | NotGiven = not_given,
         timeout: float | Timeout | None | NotGiven = not_given,
         http_client: httpx.AsyncClient | None = None,
         custom_headers: Mapping[str, str | Omit] | None = None,
@@ -2420,6 +2438,13 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
             # Used by generated `with_options(_extra_kwargs=...)` for HTTPX client configuration.
             **kwargs,
         )
+
+    @property
+    @override
+    def user_agent(self) -> str:
+        # The async client names itself (`<Name>Async/Python`), so a server can tell which client
+        # sent a request while both report the same SDK name; the sync client keeps `<Name>/Python`.
+        return f"WarpAsync/Python {self._version}"
 
     def is_closed(self) -> bool:
         return self._client.is_closed
@@ -2955,6 +2980,7 @@ def make_request_options(
     extra_body: Body | None = None,
     idempotency_key: str | None = None,
     timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    max_retries: int | NotGiven = not_given,
     post_parser: PostParser | NotGiven = not_given,
     security: SecurityOptions | None = None,
     body_option_reserved: Sequence[str] | None = None,
@@ -2975,6 +3001,14 @@ def make_request_options(
 
     if not isinstance(timeout, NotGiven):
         options["timeout"] = timeout
+
+    # The call's own retry count, or the method's configured one; `FinalRequestOptions.get_max_retries`
+    # prefers it over the client's.
+    if is_given(max_retries):
+        if max_retries is None:  # pyright: ignore[reportUnnecessaryComparison]
+            # Checked here as the client constructor checks it, rather than failing later in the retry loop.
+            raise TypeError("max_retries cannot be None. If you want to disable retries, pass `0`")
+        options["max_retries"] = max_retries
 
     if idempotency_key is not None:
         options["idempotency_key"] = idempotency_key

@@ -46,6 +46,7 @@ class DepartmentsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> DepartmentListResponse:
         """
         List all departments for your company.
@@ -58,6 +59,7 @@ class DepartmentsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             DepartmentListResponse: Success
@@ -76,6 +78,7 @@ class DepartmentsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"limit": limit, "after_id": after_id, "before_id": before_id},
                     department_list_params.DepartmentListParams,
@@ -94,6 +97,7 @@ class DepartmentsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> DepartmentCreateResponse:
         """
         Create a new department.
@@ -104,6 +108,7 @@ class DepartmentsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             DepartmentCreateResponse: Success
@@ -122,7 +127,11 @@ class DepartmentsResource(SyncAPIResource):
                 department_create_params.DepartmentCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=DepartmentCreateResponse,
         )
@@ -138,6 +147,7 @@ class DepartmentsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> DepartmentUpdateResponse:
         """
         Update an existing department.
@@ -149,6 +159,7 @@ class DepartmentsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             DepartmentUpdateResponse: Success
@@ -169,7 +180,11 @@ class DepartmentsResource(SyncAPIResource):
                 department_update_params.DepartmentUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=DepartmentUpdateResponse,
         )
@@ -196,6 +211,7 @@ class AsyncDepartmentsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> DepartmentListResponse:
         """
         List all departments for your company.
@@ -208,6 +224,7 @@ class AsyncDepartmentsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             DepartmentListResponse: Success
@@ -226,6 +243,7 @@ class AsyncDepartmentsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"limit": limit, "after_id": after_id, "before_id": before_id},
                     department_list_params.DepartmentListParams,
@@ -244,6 +262,7 @@ class AsyncDepartmentsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> DepartmentCreateResponse:
         """
         Create a new department.
@@ -254,6 +273,7 @@ class AsyncDepartmentsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             DepartmentCreateResponse: Success
@@ -272,7 +292,11 @@ class AsyncDepartmentsResource(AsyncAPIResource):
                 department_create_params.DepartmentCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=DepartmentCreateResponse,
         )
@@ -288,6 +312,7 @@ class AsyncDepartmentsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> DepartmentUpdateResponse:
         """
         Update an existing department.
@@ -299,6 +324,7 @@ class AsyncDepartmentsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             DepartmentUpdateResponse: Success
@@ -319,7 +345,11 @@ class AsyncDepartmentsResource(AsyncAPIResource):
                 department_update_params.DepartmentUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=DepartmentUpdateResponse,
         )
