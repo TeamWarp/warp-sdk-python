@@ -47,6 +47,7 @@ class WorkplacesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WorkplaceListResponse:
         """
         List all workplaces for your company.
@@ -59,6 +60,7 @@ class WorkplacesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WorkplaceListResponse: Success
@@ -77,6 +79,7 @@ class WorkplacesResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"limit": limit, "after_id": after_id, "before_id": before_id},
                     workplace_list_params.WorkplaceListParams,
@@ -97,6 +100,7 @@ class WorkplacesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WorkplaceCreateResponse:
         """
         Create a new workplace.
@@ -109,6 +113,7 @@ class WorkplacesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WorkplaceCreateResponse: Success
@@ -133,7 +138,11 @@ class WorkplacesResource(SyncAPIResource):
                 workplace_create_params.WorkplaceCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WorkplaceCreateResponse,
         )
@@ -149,6 +158,7 @@ class WorkplacesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WorkplaceUpdateResponse:
         """
         Update an existing workplace.
@@ -160,6 +170,7 @@ class WorkplacesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WorkplaceUpdateResponse: Success
@@ -180,7 +191,11 @@ class WorkplacesResource(SyncAPIResource):
                 workplace_update_params.WorkplaceUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WorkplaceUpdateResponse,
         )
@@ -207,6 +222,7 @@ class AsyncWorkplacesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WorkplaceListResponse:
         """
         List all workplaces for your company.
@@ -219,6 +235,7 @@ class AsyncWorkplacesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WorkplaceListResponse: Success
@@ -237,6 +254,7 @@ class AsyncWorkplacesResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"limit": limit, "after_id": after_id, "before_id": before_id},
                     workplace_list_params.WorkplaceListParams,
@@ -257,6 +275,7 @@ class AsyncWorkplacesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WorkplaceCreateResponse:
         """
         Create a new workplace.
@@ -269,6 +288,7 @@ class AsyncWorkplacesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WorkplaceCreateResponse: Success
@@ -293,7 +313,11 @@ class AsyncWorkplacesResource(AsyncAPIResource):
                 workplace_create_params.WorkplaceCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WorkplaceCreateResponse,
         )
@@ -309,6 +333,7 @@ class AsyncWorkplacesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WorkplaceUpdateResponse:
         """
         Update an existing workplace.
@@ -320,6 +345,7 @@ class AsyncWorkplacesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WorkplaceUpdateResponse: Success
@@ -340,7 +366,11 @@ class AsyncWorkplacesResource(AsyncAPIResource):
                 workplace_update_params.WorkplaceUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WorkplaceUpdateResponse,
         )
