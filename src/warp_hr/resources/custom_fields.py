@@ -60,6 +60,7 @@ class CustomFieldsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CustomFieldListResponse:
         """
         List the custom worker field definitions your API key can read. Each field belongs to a worker-data category; fields whose category your key cannot read are omitted unless the key holds workers:custom_fields.
@@ -69,6 +70,7 @@ class CustomFieldsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CustomFieldListResponse: Success
@@ -81,7 +83,11 @@ class CustomFieldsResource(SyncAPIResource):
         return self._get(
             "/v1/custom_fields",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CustomFieldListResponse,
         )
@@ -104,6 +110,7 @@ class CustomFieldsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CustomFieldCreateResponse:
         """
         Create a custom worker field definition. The field type is immutable after creation. Select and multi_select fields can include their initial options. Access to values derives from the field category; requires the workers:custom_fields permission.
@@ -122,6 +129,7 @@ class CustomFieldsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CustomFieldCreateResponse: Success
@@ -152,7 +160,11 @@ class CustomFieldsResource(SyncAPIResource):
                 custom_field_create_params.CustomFieldCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CustomFieldCreateResponse,
         )
@@ -167,6 +179,7 @@ class CustomFieldsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CustomFieldGetResponse:
         """
         Get a custom worker field definition, including its select options. Archived options may appear on existing worker values but cannot be newly selected.
@@ -177,6 +190,7 @@ class CustomFieldsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CustomFieldGetResponse: Success
@@ -193,7 +207,11 @@ class CustomFieldsResource(SyncAPIResource):
         return self._get(
             path_template("/v1/custom_fields/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CustomFieldGetResponse,
         )
@@ -215,6 +233,7 @@ class CustomFieldsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CustomFieldUpdateResponse:
         """
         Update a custom worker field definition. The field type cannot be changed; create a new field instead. Requires the workers:custom_fields permission; changing the category, access level, or input source requires the manage level.
@@ -232,6 +251,7 @@ class CustomFieldsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CustomFieldUpdateResponse: Success
@@ -260,7 +280,11 @@ class CustomFieldsResource(SyncAPIResource):
                 custom_field_update_params.CustomFieldUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CustomFieldUpdateResponse,
         )
@@ -275,6 +299,7 @@ class CustomFieldsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CustomFieldArchiveResponse:
         """
         Archive a custom worker field. Archived fields keep their existing worker values but cannot receive new ones. Requires the workers:custom_fields permission at the manage level.
@@ -285,6 +310,7 @@ class CustomFieldsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CustomFieldArchiveResponse: Success
@@ -301,7 +327,11 @@ class CustomFieldsResource(SyncAPIResource):
         return self._post(
             path_template("/v1/custom_fields/{id}/archive", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CustomFieldArchiveResponse,
         )
@@ -319,6 +349,7 @@ class CustomFieldsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CustomFieldCreateOptionResponse:
         """
         Add an option to a select or multi_select custom worker field. The option value should be treated as stable; the label can change. Requires the workers:custom_fields permission.
@@ -332,6 +363,7 @@ class CustomFieldsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CustomFieldCreateOptionResponse: Success
@@ -358,7 +390,11 @@ class CustomFieldsResource(SyncAPIResource):
                 custom_field_create_option_params.CustomFieldCreateOptionParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CustomFieldCreateOptionResponse,
         )
@@ -375,6 +411,7 @@ class CustomFieldsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CustomFieldUpdateOptionResponse:
         """
         Update the label or sort order of a custom worker field option. Options of archived fields cannot be edited. Requires the workers:custom_fields permission.
@@ -387,6 +424,7 @@ class CustomFieldsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CustomFieldUpdateOptionResponse: Success
@@ -410,7 +448,11 @@ class CustomFieldsResource(SyncAPIResource):
                 custom_field_update_option_params.CustomFieldUpdateOptionParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CustomFieldUpdateOptionResponse,
         )
@@ -425,6 +467,7 @@ class CustomFieldsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> None:
         """
         Delete a custom worker field option that is not applied to any worker. Options in use must be archived instead. Requires the workers:custom_fields permission at the manage level.
@@ -435,6 +478,7 @@ class CustomFieldsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             <No Content>
@@ -452,7 +496,11 @@ class CustomFieldsResource(SyncAPIResource):
         return self._delete(
             path_template("/v1/custom_field_options/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=NoneType,
         )
@@ -467,6 +515,7 @@ class CustomFieldsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CustomFieldArchiveOptionResponse:
         """
         Archive a custom worker field option. Archived options remain on existing worker values but cannot be newly selected. Requires the workers:custom_fields permission at the manage level.
@@ -477,6 +526,7 @@ class CustomFieldsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CustomFieldArchiveOptionResponse: Success
@@ -493,7 +543,11 @@ class CustomFieldsResource(SyncAPIResource):
         return self._post(
             path_template("/v1/custom_field_options/{id}/archive", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CustomFieldArchiveOptionResponse,
         )
@@ -509,6 +563,7 @@ class CustomFieldsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CustomFieldListValuesResponse:
         """
         List custom field values for workers, optionally filtered by worker or field. Values are returned only for fields whose category your API key can read.
@@ -520,6 +575,7 @@ class CustomFieldsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CustomFieldListValuesResponse: Success
@@ -536,6 +592,7 @@ class CustomFieldsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"worker_ids": worker_ids, "field_ids": field_ids},
                     custom_field_list_values_params.CustomFieldListValuesParams,
@@ -556,6 +613,7 @@ class CustomFieldsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CustomFieldUpsertValueResponse:
         """
         Create or replace a worker's value for a custom field. The value shape must match the field type, and your API key must hold write on the field's category.
@@ -568,6 +626,7 @@ class CustomFieldsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CustomFieldUpsertValueResponse: Success
@@ -592,7 +651,11 @@ class CustomFieldsResource(SyncAPIResource):
                 custom_field_upsert_value_params.CustomFieldUpsertValueParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CustomFieldUpsertValueResponse,
         )
@@ -608,6 +671,7 @@ class CustomFieldsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> None:
         """
         Remove a worker's value for a custom field. Your API key must hold write on the field's category.
@@ -619,6 +683,7 @@ class CustomFieldsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             <No Content>
@@ -639,6 +704,7 @@ class CustomFieldsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"worker_id": worker_id, "field_id": field_id},
                     custom_field_clear_value_params.CustomFieldClearValueParams,
@@ -666,6 +732,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CustomFieldListResponse:
         """
         List the custom worker field definitions your API key can read. Each field belongs to a worker-data category; fields whose category your key cannot read are omitted unless the key holds workers:custom_fields.
@@ -675,6 +742,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CustomFieldListResponse: Success
@@ -687,7 +755,11 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
         return await self._get(
             "/v1/custom_fields",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CustomFieldListResponse,
         )
@@ -710,6 +782,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CustomFieldCreateResponse:
         """
         Create a custom worker field definition. The field type is immutable after creation. Select and multi_select fields can include their initial options. Access to values derives from the field category; requires the workers:custom_fields permission.
@@ -728,6 +801,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CustomFieldCreateResponse: Success
@@ -758,7 +832,11 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
                 custom_field_create_params.CustomFieldCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CustomFieldCreateResponse,
         )
@@ -773,6 +851,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CustomFieldGetResponse:
         """
         Get a custom worker field definition, including its select options. Archived options may appear on existing worker values but cannot be newly selected.
@@ -783,6 +862,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CustomFieldGetResponse: Success
@@ -799,7 +879,11 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/custom_fields/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CustomFieldGetResponse,
         )
@@ -821,6 +905,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CustomFieldUpdateResponse:
         """
         Update a custom worker field definition. The field type cannot be changed; create a new field instead. Requires the workers:custom_fields permission; changing the category, access level, or input source requires the manage level.
@@ -838,6 +923,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CustomFieldUpdateResponse: Success
@@ -866,7 +952,11 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
                 custom_field_update_params.CustomFieldUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CustomFieldUpdateResponse,
         )
@@ -881,6 +971,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CustomFieldArchiveResponse:
         """
         Archive a custom worker field. Archived fields keep their existing worker values but cannot receive new ones. Requires the workers:custom_fields permission at the manage level.
@@ -891,6 +982,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CustomFieldArchiveResponse: Success
@@ -907,7 +999,11 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
         return await self._post(
             path_template("/v1/custom_fields/{id}/archive", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CustomFieldArchiveResponse,
         )
@@ -925,6 +1021,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CustomFieldCreateOptionResponse:
         """
         Add an option to a select or multi_select custom worker field. The option value should be treated as stable; the label can change. Requires the workers:custom_fields permission.
@@ -938,6 +1035,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CustomFieldCreateOptionResponse: Success
@@ -964,7 +1062,11 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
                 custom_field_create_option_params.CustomFieldCreateOptionParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CustomFieldCreateOptionResponse,
         )
@@ -981,6 +1083,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CustomFieldUpdateOptionResponse:
         """
         Update the label or sort order of a custom worker field option. Options of archived fields cannot be edited. Requires the workers:custom_fields permission.
@@ -993,6 +1096,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CustomFieldUpdateOptionResponse: Success
@@ -1016,7 +1120,11 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
                 custom_field_update_option_params.CustomFieldUpdateOptionParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CustomFieldUpdateOptionResponse,
         )
@@ -1031,6 +1139,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> None:
         """
         Delete a custom worker field option that is not applied to any worker. Options in use must be archived instead. Requires the workers:custom_fields permission at the manage level.
@@ -1041,6 +1150,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             <No Content>
@@ -1058,7 +1168,11 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
         return await self._delete(
             path_template("/v1/custom_field_options/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=NoneType,
         )
@@ -1073,6 +1187,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CustomFieldArchiveOptionResponse:
         """
         Archive a custom worker field option. Archived options remain on existing worker values but cannot be newly selected. Requires the workers:custom_fields permission at the manage level.
@@ -1083,6 +1198,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CustomFieldArchiveOptionResponse: Success
@@ -1099,7 +1215,11 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
         return await self._post(
             path_template("/v1/custom_field_options/{id}/archive", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CustomFieldArchiveOptionResponse,
         )
@@ -1115,6 +1235,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CustomFieldListValuesResponse:
         """
         List custom field values for workers, optionally filtered by worker or field. Values are returned only for fields whose category your API key can read.
@@ -1126,6 +1247,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CustomFieldListValuesResponse: Success
@@ -1142,6 +1264,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"worker_ids": worker_ids, "field_ids": field_ids},
                     custom_field_list_values_params.CustomFieldListValuesParams,
@@ -1162,6 +1285,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CustomFieldUpsertValueResponse:
         """
         Create or replace a worker's value for a custom field. The value shape must match the field type, and your API key must hold write on the field's category.
@@ -1174,6 +1298,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CustomFieldUpsertValueResponse: Success
@@ -1198,7 +1323,11 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
                 custom_field_upsert_value_params.CustomFieldUpsertValueParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CustomFieldUpsertValueResponse,
         )
@@ -1214,6 +1343,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> None:
         """
         Remove a worker's value for a custom field. Your API key must hold write on the field's category.
@@ -1225,6 +1355,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             <No Content>
@@ -1245,6 +1376,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"worker_id": worker_id, "field_id": field_id},
                     custom_field_clear_value_params.CustomFieldClearValueParams,

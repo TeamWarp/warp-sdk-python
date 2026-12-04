@@ -1,9 +1,7 @@
 # File generated from our OpenAPI spec by Scalar. See README.md for details.
 
 from typing import Union
-from typing_extensions import Annotated, TypeAlias
-
-from .._utils import PropertyInfo
+from typing_extensions import TypeAlias
 
 from .time_off_request_created_webhook_event import TimeOffRequestCreatedWebhookEvent
 from .time_off_request_reviewed_webhook_event import TimeOffRequestReviewedWebhookEvent
@@ -31,30 +29,27 @@ from .pay_rate_deleted_webhook_event import PayRateDeletedWebhookEvent
 __all__ = ["ParsedWebhookEvent"]
 
 
-ParsedWebhookEvent: TypeAlias = Annotated[
-    Union[
-        TimeOffRequestCreatedWebhookEvent,
-        TimeOffRequestReviewedWebhookEvent,
-        TimeOffRequestDeletedWebhookEvent,
-        TimeOffBalanceAdjustedWebhookEvent,
-        WorkerCreatedWebhookEvent,
-        WorkerUpdatedWebhookEvent,
-        WorkerDeletedWebhookEvent,
-        WorkerInviteSentWebhookEvent,
-        WorkerInviteAcceptedWebhookEvent,
-        WorkerOnboardingCompletedWebhookEvent,
-        WorkerOffboardingStartedWebhookEvent,
-        WorkerOffboardedWebhookEvent,
-        WorkerReactivatedWebhookEvent,
-        OfferCreatedWebhookEvent,
-        OfferSignatureRequestedWebhookEvent,
-        OfferSentWebhookEvent,
-        OfferViewedWebhookEvent,
-        OfferAcceptedWebhookEvent,
-        OfferVoidedWebhookEvent,
-        OfferExpiredWebhookEvent,
-        PayRateCreatedWebhookEvent,
-        PayRateDeletedWebhookEvent,
-    ],
-    PropertyInfo(discriminator="type"),
+ParsedWebhookEvent: TypeAlias = Union[
+    TimeOffRequestCreatedWebhookEvent,
+    TimeOffRequestReviewedWebhookEvent,
+    TimeOffRequestDeletedWebhookEvent,
+    TimeOffBalanceAdjustedWebhookEvent,
+    WorkerCreatedWebhookEvent,
+    WorkerUpdatedWebhookEvent,
+    WorkerDeletedWebhookEvent,
+    WorkerInviteSentWebhookEvent,
+    WorkerInviteAcceptedWebhookEvent,
+    WorkerOnboardingCompletedWebhookEvent,
+    WorkerOffboardingStartedWebhookEvent,
+    WorkerOffboardedWebhookEvent,
+    WorkerReactivatedWebhookEvent,
+    OfferCreatedWebhookEvent,
+    OfferSignatureRequestedWebhookEvent,
+    OfferSentWebhookEvent,
+    OfferViewedWebhookEvent,
+    OfferAcceptedWebhookEvent,
+    OfferVoidedWebhookEvent,
+    OfferExpiredWebhookEvent,
+    PayRateCreatedWebhookEvent,
+    PayRateDeletedWebhookEvent,
 ]

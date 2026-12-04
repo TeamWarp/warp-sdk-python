@@ -10,139 +10,7 @@ from .._models import BaseModel
 from .public_company_address import PublicCompanyAddress
 from .public_company_business_type import PublicCompanyBusinessType
 
-__all__ = ["PublicCompany", "BusinessAddress", "MailingAddress"]
-
-
-class MailingAddress(BaseModel):
-    line1: str
-
-    line2: Optional[str] = None
-
-    city: str
-
-    postal_code: str = FieldInfo(alias="postalCode")
-
-    state: Literal[
-        "AL",
-        "AK",
-        "AZ",
-        "AR",
-        "CA",
-        "CO",
-        "CT",
-        "DC",
-        "DE",
-        "FL",
-        "GA",
-        "HI",
-        "ID",
-        "IL",
-        "IN",
-        "IA",
-        "KS",
-        "KY",
-        "LA",
-        "ME",
-        "MD",
-        "MA",
-        "MI",
-        "MN",
-        "MS",
-        "MO",
-        "MT",
-        "NE",
-        "NV",
-        "NH",
-        "NJ",
-        "NM",
-        "NY",
-        "NC",
-        "ND",
-        "OH",
-        "OK",
-        "OR",
-        "PA",
-        "RI",
-        "SC",
-        "SD",
-        "TN",
-        "TX",
-        "UT",
-        "VT",
-        "VA",
-        "WA",
-        "WV",
-        "WI",
-        "WY",
-    ]
-
-    country: Literal["US"]
-
-
-class BusinessAddress(BaseModel):
-    line1: str
-
-    line2: Optional[str] = None
-
-    city: str
-
-    postal_code: str = FieldInfo(alias="postalCode")
-
-    state: Literal[
-        "AL",
-        "AK",
-        "AZ",
-        "AR",
-        "CA",
-        "CO",
-        "CT",
-        "DC",
-        "DE",
-        "FL",
-        "GA",
-        "HI",
-        "ID",
-        "IL",
-        "IN",
-        "IA",
-        "KS",
-        "KY",
-        "LA",
-        "ME",
-        "MD",
-        "MA",
-        "MI",
-        "MN",
-        "MS",
-        "MO",
-        "MT",
-        "NE",
-        "NV",
-        "NH",
-        "NJ",
-        "NM",
-        "NY",
-        "NC",
-        "ND",
-        "OH",
-        "OK",
-        "OR",
-        "PA",
-        "RI",
-        "SC",
-        "SD",
-        "TN",
-        "TX",
-        "UT",
-        "VT",
-        "VA",
-        "WA",
-        "WV",
-        "WI",
-        "WY",
-    ]
-
-    country: Literal["US"]
+__all__ = ["PublicCompany"]
 
 
 class PublicCompany(BaseModel):
@@ -170,9 +38,11 @@ class PublicCompany(BaseModel):
     description: str
     """The company’s business description."""
 
-    business_address: BusinessAddress = FieldInfo(alias="businessAddress")
+    business_address: PublicCompanyAddress = FieldInfo(alias="businessAddress")
+    """The business address used for local, state, and federal payroll tax filings."""
 
-    mailing_address: MailingAddress = FieldInfo(alias="mailingAddress")
+    mailing_address: PublicCompanyAddress = FieldInfo(alias="mailingAddress")
+    """The company’s mailing address."""
 
     business_type: PublicCompanyBusinessType = FieldInfo(alias="businessType")
     """The company’s US business type."""
