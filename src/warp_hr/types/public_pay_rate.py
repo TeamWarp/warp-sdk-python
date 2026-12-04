@@ -11,7 +11,35 @@ from .benefits.public_worker_reference import PublicWorkerReference
 from .public_pay_rate_type import PublicPayRateType
 from .public_pay_rate_per import PublicPayRatePer
 
-__all__ = ["PublicPayRate"]
+__all__ = ["PublicPayRate", "EarningCode"]
+
+
+class EarningCode(BaseModel):
+    id: str
+    """The custom earning code id."""
+
+    name: str
+    """The display name of the custom earning code."""
+
+    type: Literal[
+        "hourly",
+        "salaried",
+        "overtime",
+        "double_overtime",
+        "paid_holiday",
+        "pto",
+        "sick",
+        "commission",
+        "bonus",
+        "severance",
+        "non_hourly_regular",
+        "fixed",
+        "group_term_life",
+        "other_imputed",
+        "2_percent_shareholder_benefits",
+        "paycheck_tips",
+    ]
+    """The underlying earning type that determines payroll and tax treatment."""
 
 
 class PublicPayRate(BaseModel):
@@ -107,3 +135,6 @@ class PublicPayRate(BaseModel):
 
     description: Optional[str] = None
     """A human-readable label for the pay rate, when one is configured."""
+
+    earning_code: Optional[EarningCode] = FieldInfo(alias="earningCode", default=None)
+    """The custom earning code attached to an additional pay rate, or null when none is set."""
