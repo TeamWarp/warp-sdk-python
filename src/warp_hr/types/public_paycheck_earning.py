@@ -11,7 +11,35 @@ from .public_hourly_rate import PublicHourlyRate
 from .public_payroll_currency import PublicPayrollCurrency
 from .public_payroll_money_amount import PublicPayrollMoneyAmount
 
-__all__ = ["PublicPaycheckEarning", "Amount", "SourceRate"]
+__all__ = ["PublicPaycheckEarning", "Amount", "SourceRate", "EarningCode"]
+
+
+class EarningCode(BaseModel):
+    id: str
+    """The custom earning code id."""
+
+    name: str
+    """The display name of the custom earning code."""
+
+    type: Literal[
+        "hourly",
+        "salaried",
+        "overtime",
+        "double_overtime",
+        "paid_holiday",
+        "pto",
+        "sick",
+        "commission",
+        "bonus",
+        "severance",
+        "non_hourly_regular",
+        "fixed",
+        "group_term_life",
+        "other_imputed",
+        "2_percent_shareholder_benefits",
+        "paycheck_tips",
+    ]
+    """The underlying earning type that determines payroll and tax treatment."""
 
 
 class SourceRate(BaseModel):
@@ -69,3 +97,6 @@ class PublicPaycheckEarning(BaseModel):
     """The effective compensation rate captured when the earning was saved, before proration."""
 
     description: Optional[str] = None
+
+    earning_code: Optional[EarningCode] = FieldInfo(alias="earningCode", default=None)
+    """A reference to a custom earning code."""
