@@ -40,10 +40,7 @@ client = Warp(
     api_key=os.environ.get("WARP_API_KEY"),
 )
 
-health_plan = client.benefits.health_plans.list(
-    limit="limit",
-    statuses=["active"],
-)
+health_plan = client.benefits.health_plans.list()
 
 print(health_plan)
 ```
@@ -58,10 +55,7 @@ Non-success responses throw generated API errors. Error objects expose status, h
 from warp_hr import APIStatusError
 
 try:
-    health_plan = client.benefits.health_plans.list(
-        limit="limit",
-        statuses=["active"],
-    )
+    health_plan = client.benefits.health_plans.list()
 except APIStatusError as err:
     print(err.status_code, err.message)
     raise

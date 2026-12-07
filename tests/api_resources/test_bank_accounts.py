@@ -9,9 +9,7 @@ from tests.smoke_support import client, smoke_case
 class TestBankAccounts:
     @smoke_case("bankAccounts.list:required", operation="list", path="/v1/bank_accounts")
     def test_method_list(self) -> None:
-        bank_account = client.bank_accounts.list(
-            limit="limit",
-        )
+        bank_account = client.bank_accounts.list()
 
     @smoke_case("bankAccounts.list:all", operation="list", path="/v1/bank_accounts")
     def test_method_list_with_all_params(self) -> None:

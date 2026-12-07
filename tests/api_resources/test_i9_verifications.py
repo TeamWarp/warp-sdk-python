@@ -9,9 +9,7 @@ from tests.smoke_support import client, smoke_case
 class TestI9Verifications:
     @smoke_case("i9Verifications.list:required", operation="list", path="/v1/i9_verifications")
     def test_method_list(self) -> None:
-        i9_verification = client.i9_verifications.list(
-            limit="limit",
-        )
+        i9_verification = client.i9_verifications.list()
 
     @smoke_case("i9Verifications.list:all", operation="list", path="/v1/i9_verifications")
     def test_method_list_with_all_params(self) -> None:

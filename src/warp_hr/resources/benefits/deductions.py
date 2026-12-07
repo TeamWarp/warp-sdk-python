@@ -23,7 +23,6 @@ from ...types.benefits.deduction_list_response import DeductionListResponse
 from ...types.benefits.public_benefit_deduction_category import PublicBenefitDeductionCategory
 from ...types.benefits.public_benefit_deduction_status import PublicBenefitDeductionStatus
 from ...types.benefits import deduction_list_params, deduction_create_params, deduction_update_params
-from ...types.benefits.public_benefit_deduction_1 import PublicBenefitDeduction1
 from ...types.benefits.public_benefit_deduction import PublicBenefitDeduction
 
 __all__ = ["DeductionsResource", "AsyncDeductionsResource"]
@@ -41,54 +40,52 @@ class DeductionsResource(SyncAPIResource):
     def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        categories: Optional[List[PublicBenefitDeductionCategory]] | Omit = omit,
-        types: Optional[
-            List[
-                Literal[
-                    "medical",
-                    "dental",
-                    "vision",
-                    "life",
-                    "short_term_disability",
-                    "long_term_disability",
-                    "401k",
-                    "roth_401k",
-                    "403b",
-                    "roth_403b",
-                    "457",
-                    "roth_457",
-                    "hsa",
-                    "fsa_medical",
-                    "fsa_dependent_care",
-                    "transit",
-                    "parking",
-                    "accident",
-                    "cancer",
-                    "critical_illness",
-                    "hospital",
-                    "medical_other",
-                    "simple_ira",
-                    "roth_simple_ira",
-                    "nqdc",
-                    "nontaxable_fringe",
-                    "pucc",
-                    "voluntary",
-                    "post_tax",
-                    "other",
-                    "voluntary_life",
-                    "miscellaneous",
-                    "retirement_loan_repayment",
-                ]
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
+        categories: List[PublicBenefitDeductionCategory] | Omit = omit,
+        types: List[
+            Literal[
+                "medical",
+                "dental",
+                "vision",
+                "life",
+                "short_term_disability",
+                "long_term_disability",
+                "401k",
+                "roth_401k",
+                "403b",
+                "roth_403b",
+                "457",
+                "roth_457",
+                "hsa",
+                "fsa_medical",
+                "fsa_dependent_care",
+                "transit",
+                "parking",
+                "accident",
+                "cancer",
+                "critical_illness",
+                "hospital",
+                "medical_other",
+                "simple_ira",
+                "roth_simple_ira",
+                "nqdc",
+                "nontaxable_fringe",
+                "pucc",
+                "voluntary",
+                "post_tax",
+                "other",
+                "voluntary_life",
+                "miscellaneous",
+                "retirement_loan_repayment",
             ]
         ]
         | Omit = omit,
-        statuses: Optional[List[PublicBenefitDeductionStatus]],
-        health_plan_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        retirement_plan_ids: Optional[SequenceNotStr[str]] | Omit = omit,
+        statuses: List[PublicBenefitDeductionStatus] | Omit = omit,
+        health_plan_ids: SequenceNotStr[str] | Omit = omit,
+        retirement_plan_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -121,10 +118,7 @@ class DeductionsResource(SyncAPIResource):
 
         Example:
             ```python
-            deduction = client.benefits.deductions.list(
-                limit="limit",
-                statuses=["active"],
-            )
+            deduction = client.benefits.deductions.list()
             ```
         """
         return self._get(
@@ -199,7 +193,7 @@ class DeductionsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
-    ) -> PublicBenefitDeduction1:
+    ) -> PublicBenefitDeduction:
         """
         Create a benefit deduction for a worker.
 
@@ -219,7 +213,7 @@ class DeductionsResource(SyncAPIResource):
             max_retries: Override the client-level retry count for this request.
 
         Returns:
-            PublicBenefitDeduction1
+            PublicBenefitDeduction
 
         Example:
             ```python
@@ -258,7 +252,7 @@ class DeductionsResource(SyncAPIResource):
                 timeout=timeout,
                 max_retries=max_retries,
             ),
-            cast_to=PublicBenefitDeduction1,
+            cast_to=PublicBenefitDeduction,
         )
 
     def get(
@@ -388,54 +382,52 @@ class AsyncDeductionsResource(AsyncAPIResource):
     async def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        categories: Optional[List[PublicBenefitDeductionCategory]] | Omit = omit,
-        types: Optional[
-            List[
-                Literal[
-                    "medical",
-                    "dental",
-                    "vision",
-                    "life",
-                    "short_term_disability",
-                    "long_term_disability",
-                    "401k",
-                    "roth_401k",
-                    "403b",
-                    "roth_403b",
-                    "457",
-                    "roth_457",
-                    "hsa",
-                    "fsa_medical",
-                    "fsa_dependent_care",
-                    "transit",
-                    "parking",
-                    "accident",
-                    "cancer",
-                    "critical_illness",
-                    "hospital",
-                    "medical_other",
-                    "simple_ira",
-                    "roth_simple_ira",
-                    "nqdc",
-                    "nontaxable_fringe",
-                    "pucc",
-                    "voluntary",
-                    "post_tax",
-                    "other",
-                    "voluntary_life",
-                    "miscellaneous",
-                    "retirement_loan_repayment",
-                ]
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
+        categories: List[PublicBenefitDeductionCategory] | Omit = omit,
+        types: List[
+            Literal[
+                "medical",
+                "dental",
+                "vision",
+                "life",
+                "short_term_disability",
+                "long_term_disability",
+                "401k",
+                "roth_401k",
+                "403b",
+                "roth_403b",
+                "457",
+                "roth_457",
+                "hsa",
+                "fsa_medical",
+                "fsa_dependent_care",
+                "transit",
+                "parking",
+                "accident",
+                "cancer",
+                "critical_illness",
+                "hospital",
+                "medical_other",
+                "simple_ira",
+                "roth_simple_ira",
+                "nqdc",
+                "nontaxable_fringe",
+                "pucc",
+                "voluntary",
+                "post_tax",
+                "other",
+                "voluntary_life",
+                "miscellaneous",
+                "retirement_loan_repayment",
             ]
         ]
         | Omit = omit,
-        statuses: Optional[List[PublicBenefitDeductionStatus]],
-        health_plan_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        retirement_plan_ids: Optional[SequenceNotStr[str]] | Omit = omit,
+        statuses: List[PublicBenefitDeductionStatus] | Omit = omit,
+        health_plan_ids: SequenceNotStr[str] | Omit = omit,
+        retirement_plan_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -468,10 +460,7 @@ class AsyncDeductionsResource(AsyncAPIResource):
 
         Example:
             ```python
-            deduction = await client.benefits.deductions.list(
-                limit="limit",
-                statuses=["active"],
-            )
+            deduction = await client.benefits.deductions.list()
             ```
         """
         return await self._get(
@@ -546,7 +535,7 @@ class AsyncDeductionsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
-    ) -> PublicBenefitDeduction1:
+    ) -> PublicBenefitDeduction:
         """
         Create a benefit deduction for a worker.
 
@@ -566,7 +555,7 @@ class AsyncDeductionsResource(AsyncAPIResource):
             max_retries: Override the client-level retry count for this request.
 
         Returns:
-            PublicBenefitDeduction1
+            PublicBenefitDeduction
 
         Example:
             ```python
@@ -605,7 +594,7 @@ class AsyncDeductionsResource(AsyncAPIResource):
                 timeout=timeout,
                 max_retries=max_retries,
             ),
-            cast_to=PublicBenefitDeduction1,
+            cast_to=PublicBenefitDeduction,
         )
 
     async def get(

@@ -9,9 +9,7 @@ from tests.smoke_support import client, smoke_case
 class TestTimeOff:
     @smoke_case("timeOff.listAssignments:required", operation="listAssignments", path="/v1/time_off/assignments")
     def test_method_list_assignments(self) -> None:
-        time_off = client.time_off.list_assignments(
-            limit="limit",
-        )
+        time_off = client.time_off.list_assignments()
 
     @smoke_case("timeOff.listAssignments:all", operation="listAssignments", path="/v1/time_off/assignments")
     def test_method_list_assignments_with_all_params(self) -> None:
@@ -25,9 +23,7 @@ class TestTimeOff:
 
     @smoke_case("timeOff.listBalances:required", operation="listBalances", path="/v1/time_off/balances")
     def test_method_list_balances(self) -> None:
-        time_off = client.time_off.list_balances(
-            limit="limit",
-        )
+        time_off = client.time_off.list_balances()
 
     @smoke_case("timeOff.listBalances:all", operation="listBalances", path="/v1/time_off/balances")
     def test_method_list_balances_with_all_params(self) -> None:
@@ -43,9 +39,7 @@ class TestTimeOff:
 
     @smoke_case("timeOff.listRequests:required", operation="listRequests", path="/v1/time_off/requests")
     def test_method_list_requests(self) -> None:
-        time_off = client.time_off.list_requests(
-            limit="limit",
-        )
+        time_off = client.time_off.list_requests()
 
     @smoke_case("timeOff.listRequests:all", operation="listRequests", path="/v1/time_off/requests")
     def test_method_list_requests_with_all_params(self) -> None:

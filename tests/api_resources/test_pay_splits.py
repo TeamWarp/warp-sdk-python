@@ -10,7 +10,6 @@ class TestPaySplits:
     @smoke_case("paySplits.list:required", operation="list", path="/v1/pay_splits")
     def test_method_list(self) -> None:
         pay_split = client.pay_splits.list(
-            limit="limit",
             statuses=["active"],
         )
 

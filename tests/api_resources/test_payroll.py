@@ -9,9 +9,7 @@ from tests.smoke_support import client, smoke_case
 class TestPayroll:
     @smoke_case("payroll.list:required", operation="list", path="/v1/payrolls")
     def test_method_list(self) -> None:
-        payroll = client.payroll.list(
-            limit="limit",
-        )
+        payroll = client.payroll.list()
 
     @smoke_case("payroll.list:all", operation="list", path="/v1/payrolls")
     def test_method_list_with_all_params(self) -> None:
@@ -37,9 +35,7 @@ class TestPayroll:
 
     @smoke_case("payroll.listPaychecks:required", operation="listPaychecks", path="/v1/paychecks")
     def test_method_list_paychecks(self) -> None:
-        payroll = client.payroll.list_paychecks(
-            limit="limit",
-        )
+        payroll = client.payroll.list_paychecks()
 
     @smoke_case("payroll.listPaychecks:all", operation="listPaychecks", path="/v1/paychecks")
     def test_method_list_paychecks_with_all_params(self) -> None:

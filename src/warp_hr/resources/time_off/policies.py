@@ -4,8 +4,6 @@ from __future__ import annotations
 
 import httpx
 
-from typing import Optional
-
 from ..._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
 from ..._utils import path_template, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
@@ -36,9 +34,9 @@ class PoliciesResource(SyncAPIResource):
     def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -65,9 +63,7 @@ class PoliciesResource(SyncAPIResource):
 
         Example:
             ```python
-            policy = client.time_off.policies.list(
-                limit="limit",
-            )
+            policy = client.time_off.policies.list()
             ```
         """
         return self._get(
@@ -145,9 +141,9 @@ class AsyncPoliciesResource(AsyncAPIResource):
     async def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -174,9 +170,7 @@ class AsyncPoliciesResource(AsyncAPIResource):
 
         Example:
             ```python
-            policy = await client.time_off.policies.list(
-                limit="limit",
-            )
+            policy = await client.time_off.policies.list()
             ```
         """
         return await self._get(

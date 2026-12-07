@@ -9,9 +9,7 @@ from tests.smoke_support import client, smoke_case
 class TestPolicies:
     @smoke_case("timeOff.policies.list:required", operation="list", path="/v1/time_off/policies")
     def test_method_list(self) -> None:
-        policy = client.time_off.policies.list(
-            limit="limit",
-        )
+        policy = client.time_off.policies.list()
 
     @smoke_case("timeOff.policies.list:all", operation="list", path="/v1/time_off/policies")
     def test_method_list_with_all_params(self) -> None:

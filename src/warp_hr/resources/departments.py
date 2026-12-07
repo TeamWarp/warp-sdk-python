@@ -37,9 +37,9 @@ class DepartmentsResource(SyncAPIResource):
     def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -66,9 +66,7 @@ class DepartmentsResource(SyncAPIResource):
 
         Example:
             ```python
-            department = client.departments.list(
-                limit="limit",
-            )
+            department = client.departments.list()
             ```
         """
         return self._get(
@@ -202,9 +200,9 @@ class AsyncDepartmentsResource(AsyncAPIResource):
     async def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -231,9 +229,7 @@ class AsyncDepartmentsResource(AsyncAPIResource):
 
         Example:
             ```python
-            department = await client.departments.list(
-                limit="limit",
-            )
+            department = await client.departments.list()
             ```
         """
         return await self._get(
