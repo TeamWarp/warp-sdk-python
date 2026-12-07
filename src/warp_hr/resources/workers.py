@@ -305,13 +305,12 @@ class WorkersResource(SyncAPIResource):
     def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        statuses: Optional[List[Literal["draft", "invited", "onboarding", "active", "offboarding", "inactive"]]]
-        | Omit = omit,
-        types: Optional[List[Literal["employee", "contractor"]]] | Omit = omit,
-        work_email: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        statuses: List[Literal["draft", "invited", "onboarding", "active", "offboarding", "inactive"]] | Omit = omit,
+        types: List[Literal["employee", "contractor"]] | Omit = omit,
+        work_email: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -341,9 +340,7 @@ class WorkersResource(SyncAPIResource):
 
         Example:
             ```python
-            worker = client.workers.list(
-                limit="limit",
-            )
+            worker = client.workers.list()
             ```
         """
         return self._get(
@@ -1140,13 +1137,12 @@ class AsyncWorkersResource(AsyncAPIResource):
     async def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        statuses: Optional[List[Literal["draft", "invited", "onboarding", "active", "offboarding", "inactive"]]]
-        | Omit = omit,
-        types: Optional[List[Literal["employee", "contractor"]]] | Omit = omit,
-        work_email: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        statuses: List[Literal["draft", "invited", "onboarding", "active", "offboarding", "inactive"]] | Omit = omit,
+        types: List[Literal["employee", "contractor"]] | Omit = omit,
+        work_email: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1176,9 +1172,7 @@ class AsyncWorkersResource(AsyncAPIResource):
 
         Example:
             ```python
-            worker = await client.workers.list(
-                limit="limit",
-            )
+            worker = await client.workers.list()
             ```
         """
         return await self._get(

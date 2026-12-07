@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import httpx
 
-from typing import List, Optional
+from typing import List
 from typing_extensions import Literal
 from ..._types import SequenceNotStr
 
@@ -39,29 +39,27 @@ class HealthPlansResource(SyncAPIResource):
     def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        types: Optional[
-            List[
-                Literal[
-                    "medical",
-                    "dental",
-                    "vision",
-                    "life",
-                    "short_term_disability",
-                    "long_term_disability",
-                    "accident",
-                    "critical_illness",
-                    "hospital",
-                    "voluntary_life",
-                    "miscellaneous",
-                ]
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        types: List[
+            Literal[
+                "medical",
+                "dental",
+                "vision",
+                "life",
+                "short_term_disability",
+                "long_term_disability",
+                "accident",
+                "critical_illness",
+                "hospital",
+                "voluntary_life",
+                "miscellaneous",
             ]
         ]
         | Omit = omit,
-        statuses: Optional[List[PublicHealthPlanStatus]],
-        carrier_ids: Optional[SequenceNotStr[str]] | Omit = omit,
+        statuses: List[PublicHealthPlanStatus] | Omit = omit,
+        carrier_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -91,10 +89,7 @@ class HealthPlansResource(SyncAPIResource):
 
         Example:
             ```python
-            health_plan = client.benefits.health_plans.list(
-                limit="limit",
-                statuses=["active"],
-            )
+            health_plan = client.benefits.health_plans.list()
             ```
         """
         return self._get(
@@ -180,29 +175,27 @@ class AsyncHealthPlansResource(AsyncAPIResource):
     async def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        types: Optional[
-            List[
-                Literal[
-                    "medical",
-                    "dental",
-                    "vision",
-                    "life",
-                    "short_term_disability",
-                    "long_term_disability",
-                    "accident",
-                    "critical_illness",
-                    "hospital",
-                    "voluntary_life",
-                    "miscellaneous",
-                ]
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        types: List[
+            Literal[
+                "medical",
+                "dental",
+                "vision",
+                "life",
+                "short_term_disability",
+                "long_term_disability",
+                "accident",
+                "critical_illness",
+                "hospital",
+                "voluntary_life",
+                "miscellaneous",
             ]
         ]
         | Omit = omit,
-        statuses: Optional[List[PublicHealthPlanStatus]],
-        carrier_ids: Optional[SequenceNotStr[str]] | Omit = omit,
+        statuses: List[PublicHealthPlanStatus] | Omit = omit,
+        carrier_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -232,10 +225,7 @@ class AsyncHealthPlansResource(AsyncAPIResource):
 
         Example:
             ```python
-            health_plan = await client.benefits.health_plans.list(
-                limit="limit",
-                statuses=["active"],
-            )
+            health_plan = await client.benefits.health_plans.list()
             ```
         """
         return await self._get(

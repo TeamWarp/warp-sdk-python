@@ -9,9 +9,7 @@ from tests.smoke_support import client, smoke_case
 class TestPayRates:
     @smoke_case("payRates.list:required", operation="list", path="/v1/pay_rates")
     def test_method_list(self) -> None:
-        pay_rate = client.pay_rates.list(
-            limit="limit",
-        )
+        pay_rate = client.pay_rates.list()
 
     @smoke_case("payRates.list:all", operation="list", path="/v1/pay_rates")
     def test_method_list_with_all_params(self) -> None:

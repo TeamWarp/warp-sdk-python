@@ -59,9 +59,7 @@ class TestWorkers:
 
     @smoke_case("workers.list:required", operation="list", path="/v1/workers")
     def test_method_list(self) -> None:
-        worker = client.workers.list(
-            limit="limit",
-        )
+        worker = client.workers.list()
 
     @smoke_case("workers.list:all", operation="list", path="/v1/workers")
     def test_method_list_with_all_params(self) -> None:

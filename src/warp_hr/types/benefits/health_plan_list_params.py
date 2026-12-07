@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from typing import List, Optional
-from typing_extensions import Annotated, Literal, Required, TypedDict
+from typing import List
+from typing_extensions import Annotated, Literal, TypedDict
 from ..._types import SequenceNotStr
 
 from ..._utils import PropertyInfo
@@ -14,32 +14,30 @@ __all__ = ["HealthPlanListParams"]
 
 
 class HealthPlanListParams(TypedDict, total=False):
-    limit: Required[Optional[str]]
+    limit: str
 
-    after_id: Annotated[Optional[str], PropertyInfo(alias="afterId")]
+    after_id: Annotated[str, PropertyInfo(alias="afterId")]
     """The tag of a company health plan."""
 
-    before_id: Annotated[Optional[str], PropertyInfo(alias="beforeId")]
+    before_id: Annotated[str, PropertyInfo(alias="beforeId")]
     """The tag of a company health plan."""
 
-    types: Optional[
-        List[
-            Literal[
-                "medical",
-                "dental",
-                "vision",
-                "life",
-                "short_term_disability",
-                "long_term_disability",
-                "accident",
-                "critical_illness",
-                "hospital",
-                "voluntary_life",
-                "miscellaneous",
-            ]
+    types: List[
+        Literal[
+            "medical",
+            "dental",
+            "vision",
+            "life",
+            "short_term_disability",
+            "long_term_disability",
+            "accident",
+            "critical_illness",
+            "hospital",
+            "voluntary_life",
+            "miscellaneous",
         ]
     ]
 
-    statuses: Required[Optional[List[PublicHealthPlanStatus]]]
+    statuses: List[PublicHealthPlanStatus]
 
-    carrier_ids: Annotated[Optional[SequenceNotStr[str]], PropertyInfo(alias="carrierIds")]
+    carrier_ids: Annotated[SequenceNotStr[str], PropertyInfo(alias="carrierIds")]

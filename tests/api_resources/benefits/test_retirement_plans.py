@@ -9,10 +9,7 @@ from tests.smoke_support import client, smoke_case
 class TestRetirementPlans:
     @smoke_case("benefits.retirementPlans.list:required", operation="list", path="/v1/benefits/retirement_plans")
     def test_method_list(self) -> None:
-        retirement_plan = client.benefits.retirement_plans.list(
-            limit="limit",
-            statuses=["active"],
-        )
+        retirement_plan = client.benefits.retirement_plans.list()
 
     @smoke_case("benefits.retirementPlans.list:all", operation="list", path="/v1/benefits/retirement_plans")
     def test_method_list_with_all_params(self) -> None:

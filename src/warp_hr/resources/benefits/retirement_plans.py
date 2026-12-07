@@ -21,7 +21,6 @@ from ..._base_client import make_request_options
 from ...types.benefits.retirement_plan_list_response import RetirementPlanListResponse
 from ...types.benefits.public_retirement_plan_status import PublicRetirementPlanStatus
 from ...types.benefits import retirement_plan_list_params, retirement_plan_create_params, retirement_plan_update_params
-from ...types.benefits.public_retirement_plan_1 import PublicRetirementPlan1
 from ...types.benefits.public_retirement_plan import PublicRetirementPlan
 
 __all__ = ["RetirementPlansResource", "AsyncRetirementPlansResource"]
@@ -39,14 +38,14 @@ class RetirementPlansResource(SyncAPIResource):
     def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        types: Optional[
-            List[Literal["401k", "roth_401k", "403b", "roth_403b", "457", "roth_457", "simple_ira", "roth_simple_ira"]]
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        types: List[
+            Literal["401k", "roth_401k", "403b", "roth_403b", "457", "roth_457", "simple_ira", "roth_simple_ira"]
         ]
         | Omit = omit,
-        statuses: Optional[List[PublicRetirementPlanStatus]],
+        statuses: List[PublicRetirementPlanStatus] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -75,10 +74,7 @@ class RetirementPlansResource(SyncAPIResource):
 
         Example:
             ```python
-            retirement_plan = client.benefits.retirement_plans.list(
-                limit="limit",
-                statuses=["active"],
-            )
+            retirement_plan = client.benefits.retirement_plans.list()
             ```
         """
         return self._get(
@@ -116,7 +112,7 @@ class RetirementPlansResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
-    ) -> PublicRetirementPlan1:
+    ) -> PublicRetirementPlan:
         """
         Create a retirement plan for a company on the manual or PayKonnect retirement channel.
 
@@ -131,7 +127,7 @@ class RetirementPlansResource(SyncAPIResource):
             max_retries: Override the client-level retry count for this request.
 
         Returns:
-            PublicRetirementPlan1
+            PublicRetirementPlan
 
         Example:
             ```python
@@ -159,7 +155,7 @@ class RetirementPlansResource(SyncAPIResource):
                 timeout=timeout,
                 max_retries=max_retries,
             ),
-            cast_to=PublicRetirementPlan1,
+            cast_to=PublicRetirementPlan,
         )
 
     def get(
@@ -283,14 +279,14 @@ class AsyncRetirementPlansResource(AsyncAPIResource):
     async def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        types: Optional[
-            List[Literal["401k", "roth_401k", "403b", "roth_403b", "457", "roth_457", "simple_ira", "roth_simple_ira"]]
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        types: List[
+            Literal["401k", "roth_401k", "403b", "roth_403b", "457", "roth_457", "simple_ira", "roth_simple_ira"]
         ]
         | Omit = omit,
-        statuses: Optional[List[PublicRetirementPlanStatus]],
+        statuses: List[PublicRetirementPlanStatus] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -319,10 +315,7 @@ class AsyncRetirementPlansResource(AsyncAPIResource):
 
         Example:
             ```python
-            retirement_plan = await client.benefits.retirement_plans.list(
-                limit="limit",
-                statuses=["active"],
-            )
+            retirement_plan = await client.benefits.retirement_plans.list()
             ```
         """
         return await self._get(
@@ -360,7 +353,7 @@ class AsyncRetirementPlansResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
-    ) -> PublicRetirementPlan1:
+    ) -> PublicRetirementPlan:
         """
         Create a retirement plan for a company on the manual or PayKonnect retirement channel.
 
@@ -375,7 +368,7 @@ class AsyncRetirementPlansResource(AsyncAPIResource):
             max_retries: Override the client-level retry count for this request.
 
         Returns:
-            PublicRetirementPlan1
+            PublicRetirementPlan
 
         Example:
             ```python
@@ -403,7 +396,7 @@ class AsyncRetirementPlansResource(AsyncAPIResource):
                 timeout=timeout,
                 max_retries=max_retries,
             ),
-            cast_to=PublicRetirementPlan1,
+            cast_to=PublicRetirementPlan,
         )
 
     async def get(

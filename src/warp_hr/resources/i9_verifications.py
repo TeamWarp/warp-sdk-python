@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import httpx
 
-from typing import List, Optional
+from typing import List
 from typing_extensions import Literal
 from .._types import SequenceNotStr
 
@@ -38,11 +38,11 @@ class I9VerificationsResource(SyncAPIResource):
     def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        statuses: Optional[List[Literal["not_started", "awaiting_worker", "awaiting_admin", "verified"]]] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
+        statuses: List[Literal["not_started", "awaiting_worker", "awaiting_admin", "verified"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -71,9 +71,7 @@ class I9VerificationsResource(SyncAPIResource):
 
         Example:
             ```python
-            i9_verification = client.i9_verifications.list(
-                limit="limit",
-            )
+            i9_verification = client.i9_verifications.list()
             ```
         """
         return self._get(
@@ -158,11 +156,11 @@ class AsyncI9VerificationsResource(AsyncAPIResource):
     async def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        statuses: Optional[List[Literal["not_started", "awaiting_worker", "awaiting_admin", "verified"]]] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
+        statuses: List[Literal["not_started", "awaiting_worker", "awaiting_admin", "verified"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -191,9 +189,7 @@ class AsyncI9VerificationsResource(AsyncAPIResource):
 
         Example:
             ```python
-            i9_verification = await client.i9_verifications.list(
-                limit="limit",
-            )
+            i9_verification = await client.i9_verifications.list()
             ```
         """
         return await self._get(

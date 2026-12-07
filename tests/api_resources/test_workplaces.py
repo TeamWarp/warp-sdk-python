@@ -9,9 +9,7 @@ from tests.smoke_support import client, smoke_case
 class TestWorkplaces:
     @smoke_case("workplaces.list:required", operation="list", path="/v1/workplaces")
     def test_method_list(self) -> None:
-        workplace = client.workplaces.list(
-            limit="limit",
-        )
+        workplace = client.workplaces.list()
 
     @smoke_case("workplaces.list:all", operation="list", path="/v1/workplaces")
     def test_method_list_with_all_params(self) -> None:

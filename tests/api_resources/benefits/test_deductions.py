@@ -9,10 +9,7 @@ from tests.smoke_support import client, smoke_case
 class TestDeductions:
     @smoke_case("benefits.deductions.list:required", operation="list", path="/v1/benefits/deductions")
     def test_method_list(self) -> None:
-        deduction = client.benefits.deductions.list(
-            limit="limit",
-            statuses=["active"],
-        )
+        deduction = client.benefits.deductions.list()
 
     @smoke_case("benefits.deductions.list:all", operation="list", path="/v1/benefits/deductions")
     def test_method_list_with_all_params(self) -> None:

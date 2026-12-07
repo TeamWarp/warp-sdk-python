@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import httpx
 
-from typing import List, Optional
+from typing import List
 from typing_extensions import Literal
 from .._types import SequenceNotStr
 
@@ -38,11 +38,11 @@ class BankAccountsResource(SyncAPIResource):
     def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        statuses: Optional[List[Literal["verified", "pending_verification", "needs_address", "unverified", "blocked"]]]
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
+        statuses: List[Literal["verified", "pending_verification", "needs_address", "unverified", "blocked"]]
         | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -72,9 +72,7 @@ class BankAccountsResource(SyncAPIResource):
 
         Example:
             ```python
-            bank_account = client.bank_accounts.list(
-                limit="limit",
-            )
+            bank_account = client.bank_accounts.list()
             ```
         """
         return self._get(
@@ -159,11 +157,11 @@ class AsyncBankAccountsResource(AsyncAPIResource):
     async def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        statuses: Optional[List[Literal["verified", "pending_verification", "needs_address", "unverified", "blocked"]]]
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
+        statuses: List[Literal["verified", "pending_verification", "needs_address", "unverified", "blocked"]]
         | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -193,9 +191,7 @@ class AsyncBankAccountsResource(AsyncAPIResource):
 
         Example:
             ```python
-            bank_account = await client.bank_accounts.list(
-                limit="limit",
-            )
+            bank_account = await client.bank_accounts.list()
             ```
         """
         return await self._get(

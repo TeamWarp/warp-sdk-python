@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import httpx
 
-from typing import List, Optional
+from typing import List
 from typing_extensions import Literal
 from .._types import SequenceNotStr
 
@@ -47,17 +47,17 @@ class PayrollResource(SyncAPIResource):
     def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        types: Optional[List[PublicPayrollType]] | Omit = omit,
-        subtypes: Optional[List[PublicPayrollSubtype]] | Omit = omit,
-        statuses: Optional[List[PublicPayrollStatus]] | Omit = omit,
-        pay_frequencies: Optional[List[PublicPayFrequency]] | Omit = omit,
-        payday_on_or_after: Optional[str] | Omit = omit,
-        payday_before: Optional[str] | Omit = omit,
-        pay_period_end_on_or_after: Optional[str] | Omit = omit,
-        pay_period_end_before: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        types: List[PublicPayrollType] | Omit = omit,
+        subtypes: List[PublicPayrollSubtype] | Omit = omit,
+        statuses: List[PublicPayrollStatus] | Omit = omit,
+        pay_frequencies: List[PublicPayFrequency] | Omit = omit,
+        payday_on_or_after: str | Omit = omit,
+        payday_before: str | Omit = omit,
+        pay_period_end_on_or_after: str | Omit = omit,
+        pay_period_end_before: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -92,9 +92,7 @@ class PayrollResource(SyncAPIResource):
 
         Example:
             ```python
-            payroll = client.payroll.list(
-                limit="limit",
-            )
+            payroll = client.payroll.list()
             ```
         """
         return self._get(
@@ -175,19 +173,19 @@ class PayrollResource(SyncAPIResource):
     def list_paychecks(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        payroll_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        worker_types: Optional[List[Literal["us_w2", "us_1099", "global_contractor", "eor_employee"]]] | Omit = omit,
-        payroll_types: Optional[List[PublicPayrollType]] | Omit = omit,
-        statuses: Optional[List[PublicPaycheckStatus]] | Omit = omit,
-        payment_methods: Optional[List[PublicPaycheckPaymentMethod]] | Omit = omit,
-        compensation_currencies: Optional[List[PublicPayrollCurrency]] | Omit = omit,
-        pay_frequencies: Optional[List[PublicPayFrequency]] | Omit = omit,
-        payday_on_or_after: Optional[str] | Omit = omit,
-        payday_before: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        payroll_ids: SequenceNotStr[str] | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
+        worker_types: List[Literal["us_w2", "us_1099", "global_contractor", "eor_employee"]] | Omit = omit,
+        payroll_types: List[PublicPayrollType] | Omit = omit,
+        statuses: List[PublicPaycheckStatus] | Omit = omit,
+        payment_methods: List[PublicPaycheckPaymentMethod] | Omit = omit,
+        compensation_currencies: List[PublicPayrollCurrency] | Omit = omit,
+        pay_frequencies: List[PublicPayFrequency] | Omit = omit,
+        payday_on_or_after: str | Omit = omit,
+        payday_before: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -224,9 +222,7 @@ class PayrollResource(SyncAPIResource):
 
         Example:
             ```python
-            payroll = client.payroll.list_paychecks(
-                limit="limit",
-            )
+            payroll = client.payroll.list_paychecks()
             ```
         """
         return self._get(
@@ -319,17 +315,17 @@ class AsyncPayrollResource(AsyncAPIResource):
     async def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        types: Optional[List[PublicPayrollType]] | Omit = omit,
-        subtypes: Optional[List[PublicPayrollSubtype]] | Omit = omit,
-        statuses: Optional[List[PublicPayrollStatus]] | Omit = omit,
-        pay_frequencies: Optional[List[PublicPayFrequency]] | Omit = omit,
-        payday_on_or_after: Optional[str] | Omit = omit,
-        payday_before: Optional[str] | Omit = omit,
-        pay_period_end_on_or_after: Optional[str] | Omit = omit,
-        pay_period_end_before: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        types: List[PublicPayrollType] | Omit = omit,
+        subtypes: List[PublicPayrollSubtype] | Omit = omit,
+        statuses: List[PublicPayrollStatus] | Omit = omit,
+        pay_frequencies: List[PublicPayFrequency] | Omit = omit,
+        payday_on_or_after: str | Omit = omit,
+        payday_before: str | Omit = omit,
+        pay_period_end_on_or_after: str | Omit = omit,
+        pay_period_end_before: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -364,9 +360,7 @@ class AsyncPayrollResource(AsyncAPIResource):
 
         Example:
             ```python
-            payroll = await client.payroll.list(
-                limit="limit",
-            )
+            payroll = await client.payroll.list()
             ```
         """
         return await self._get(
@@ -447,19 +441,19 @@ class AsyncPayrollResource(AsyncAPIResource):
     async def list_paychecks(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        payroll_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        worker_types: Optional[List[Literal["us_w2", "us_1099", "global_contractor", "eor_employee"]]] | Omit = omit,
-        payroll_types: Optional[List[PublicPayrollType]] | Omit = omit,
-        statuses: Optional[List[PublicPaycheckStatus]] | Omit = omit,
-        payment_methods: Optional[List[PublicPaycheckPaymentMethod]] | Omit = omit,
-        compensation_currencies: Optional[List[PublicPayrollCurrency]] | Omit = omit,
-        pay_frequencies: Optional[List[PublicPayFrequency]] | Omit = omit,
-        payday_on_or_after: Optional[str] | Omit = omit,
-        payday_before: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        payroll_ids: SequenceNotStr[str] | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
+        worker_types: List[Literal["us_w2", "us_1099", "global_contractor", "eor_employee"]] | Omit = omit,
+        payroll_types: List[PublicPayrollType] | Omit = omit,
+        statuses: List[PublicPaycheckStatus] | Omit = omit,
+        payment_methods: List[PublicPaycheckPaymentMethod] | Omit = omit,
+        compensation_currencies: List[PublicPayrollCurrency] | Omit = omit,
+        pay_frequencies: List[PublicPayFrequency] | Omit = omit,
+        payday_on_or_after: str | Omit = omit,
+        payday_before: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -496,9 +490,7 @@ class AsyncPayrollResource(AsyncAPIResource):
 
         Example:
             ```python
-            payroll = await client.payroll.list_paychecks(
-                limit="limit",
-            )
+            payroll = await client.payroll.list_paychecks()
             ```
         """
         return await self._get(

@@ -43,10 +43,7 @@ client = Warp(
     api_key=os.environ.get("WARP_API_KEY"),
 )
 
-health_plan = client.benefits.health_plans.list(
-    limit="limit",
-    statuses=["active"],
-)
+health_plan = client.benefits.health_plans.list()
 
 print(health_plan)
 ```
@@ -69,10 +66,7 @@ from warp_hr import AsyncWarp
 
 async def main() -> None:
     client = AsyncWarp()
-    health_plan = await client.benefits.health_plans.list(
-        limit="limit",
-        statuses=["active"],
-    )
+    health_plan = await client.benefits.health_plans.list()
 
 
 asyncio.run(main())
@@ -104,10 +98,7 @@ Non-success responses throw generated API errors. Error objects expose status, h
 from warp_hr import APIStatusError
 
 try:
-    health_plan = client.benefits.health_plans.list(
-        limit="limit",
-        statuses=["active"],
-    )
+    health_plan = client.benefits.health_plans.list()
 except APIStatusError as err:
     print(err.status_code, err.message)
     raise
@@ -172,10 +163,7 @@ The same resource also has:
 Prefix a call with `with_raw_response` to get the HTTP response alongside the parsed value. Its `parse()` returns what the ordinary call would have returned:
 
 ```python
-response = client.with_raw_response.benefits.health_plans.list(
-    limit="limit",
-    statuses=["active"],
-)
+response = client.with_raw_response.benefits.health_plans.list()
 print(response.status_code, response.headers)
 health_plan = response.parse()
 ```

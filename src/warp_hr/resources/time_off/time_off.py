@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import httpx
 
-from typing import List, Optional
+from typing import List
 from typing_extensions import Literal
 from ..._types import SequenceNotStr
 
@@ -51,11 +51,11 @@ class TimeOffResource(SyncAPIResource):
     def list_assignments(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        policy_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        policy_ids: SequenceNotStr[str] | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -84,9 +84,7 @@ class TimeOffResource(SyncAPIResource):
 
         Example:
             ```python
-            time_off = client.time_off.list_assignments(
-                limit="limit",
-            )
+            time_off = client.time_off.list_assignments()
             ```
         """
         return self._get(
@@ -114,13 +112,13 @@ class TimeOffResource(SyncAPIResource):
     def list_balances(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        policy_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        start_date: Optional[str] | Omit = omit,
-        end_date: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        policy_ids: SequenceNotStr[str] | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
+        start_date: str | Omit = omit,
+        end_date: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -151,9 +149,7 @@ class TimeOffResource(SyncAPIResource):
 
         Example:
             ```python
-            time_off = client.time_off.list_balances(
-                limit="limit",
-            )
+            time_off = client.time_off.list_balances()
             ```
         """
         return self._get(
@@ -183,16 +179,16 @@ class TimeOffResource(SyncAPIResource):
     def list_requests(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        statuses: Optional[List[Literal["pending", "approved", "denied"]]] | Omit = omit,
-        policy_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        starts_on_or_after: Optional[str] | Omit = omit,
-        starts_before: Optional[str] | Omit = omit,
-        ends_on_or_after: Optional[str] | Omit = omit,
-        ends_before: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        statuses: List[Literal["pending", "approved", "denied"]] | Omit = omit,
+        policy_ids: SequenceNotStr[str] | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
+        starts_on_or_after: str | Omit = omit,
+        starts_before: str | Omit = omit,
+        ends_on_or_after: str | Omit = omit,
+        ends_before: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -226,9 +222,7 @@ class TimeOffResource(SyncAPIResource):
 
         Example:
             ```python
-            time_off = client.time_off.list_requests(
-                limit="limit",
-            )
+            time_off = client.time_off.list_requests()
             ```
         """
         return self._get(
@@ -275,11 +269,11 @@ class AsyncTimeOffResource(AsyncAPIResource):
     async def list_assignments(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        policy_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        policy_ids: SequenceNotStr[str] | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -308,9 +302,7 @@ class AsyncTimeOffResource(AsyncAPIResource):
 
         Example:
             ```python
-            time_off = await client.time_off.list_assignments(
-                limit="limit",
-            )
+            time_off = await client.time_off.list_assignments()
             ```
         """
         return await self._get(
@@ -338,13 +330,13 @@ class AsyncTimeOffResource(AsyncAPIResource):
     async def list_balances(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        policy_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        start_date: Optional[str] | Omit = omit,
-        end_date: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        policy_ids: SequenceNotStr[str] | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
+        start_date: str | Omit = omit,
+        end_date: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -375,9 +367,7 @@ class AsyncTimeOffResource(AsyncAPIResource):
 
         Example:
             ```python
-            time_off = await client.time_off.list_balances(
-                limit="limit",
-            )
+            time_off = await client.time_off.list_balances()
             ```
         """
         return await self._get(
@@ -407,16 +397,16 @@ class AsyncTimeOffResource(AsyncAPIResource):
     async def list_requests(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        statuses: Optional[List[Literal["pending", "approved", "denied"]]] | Omit = omit,
-        policy_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        starts_on_or_after: Optional[str] | Omit = omit,
-        starts_before: Optional[str] | Omit = omit,
-        ends_on_or_after: Optional[str] | Omit = omit,
-        ends_before: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        statuses: List[Literal["pending", "approved", "denied"]] | Omit = omit,
+        policy_ids: SequenceNotStr[str] | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
+        starts_on_or_after: str | Omit = omit,
+        starts_before: str | Omit = omit,
+        ends_on_or_after: str | Omit = omit,
+        ends_before: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -450,9 +440,7 @@ class AsyncTimeOffResource(AsyncAPIResource):
 
         Example:
             ```python
-            time_off = await client.time_off.list_requests(
-                limit="limit",
-            )
+            time_off = await client.time_off.list_requests()
             ```
         """
         return await self._get(
