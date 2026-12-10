@@ -6,6 +6,8 @@ from typing_extensions import Literal
 
 import httpx
 
+from ._utils._logs import redact
+
 __all__ = [
     "BadRequestError",
     "AuthenticationError",
@@ -17,6 +19,8 @@ __all__ = [
     "InternalServerError",
     "APIWebhookValidationError",
     "WebhookVerificationError",
+    "WebhookMissingHeadersError",
+    "EmptyWebhookSecretError",
     "WebSocketConnectionClosedError",
     "WebSocketQueueFullError",
 ]
@@ -42,6 +46,10 @@ class APIError(WarpError):
     """
 
     def __init__(self, message: str, request: httpx.Request, *, body: object | None) -> None:  # noqa: ARG002
+        # The message is printed (a traceback, a log line, an error tracker), and a status error's is
+        # built from the server's body, which can quote a URL with its userinfo or a query credential:
+        # both are masked here by the same rule as the log. `request` and `body` keep their real values.
+        message = redact(message)
         super().__init__(message)
         self.request = request
         self.message = message
@@ -66,13 +74,30 @@ try:
     from standardwebhooks.webhooks import WebhookVerificationError as _StandardWebhooksVerificationError  # type: ignore
 except ImportError:
 
-    class WebhookVerificationError(WarpError):
-        """Raised when a webhook delivery's signature, timestamp or signed headers do not verify."""
+    class WebhookVerificationError(Exception):
+        """Raised when a webhook delivery's signature, timestamp or signed headers do not verify, or its helper is signed with an algorithm this SDK cannot verify."""
 
 else:
 
-    class WebhookVerificationError(WarpError, _StandardWebhooksVerificationError):  # type: ignore
-        """Raised when a webhook delivery's signature, timestamp or signed headers do not verify."""
+    class WebhookVerificationError(_StandardWebhooksVerificationError):  # type: ignore
+        """Raised when a webhook delivery's signature, timestamp or signed headers do not verify, or its helper is signed with an algorithm this SDK cannot verify."""
+
+
+class WebhookMissingHeadersError(WebhookVerificationError, ValueError):
+    """Raised when a webhook delivery lacks a signed header; it is also a `ValueError`, so `except ValueError` handlers catch it."""
+
+
+try:
+    from standardwebhooks.webhooks import EmptyWebhookSecretError as _StandardWebhooksEmptySecretError  # type: ignore
+except ImportError:
+
+    class EmptyWebhookSecretError(ValueError):
+        """Raised when a webhook signing key decodes to nothing; it is also a `ValueError`, so `except ValueError` handlers catch it."""
+
+else:
+
+    class EmptyWebhookSecretError(ValueError, _StandardWebhooksEmptySecretError):  # type: ignore
+        """Raised when a webhook signing key decodes to nothing; it is also a `ValueError`, so `except ValueError` handlers catch it."""
 
 
 class APIStatusError(APIError):

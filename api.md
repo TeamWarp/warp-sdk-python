@@ -114,10 +114,7 @@ List company health plans. Defaults to active plans. A plan whose effectiveEndDa
 | Response | [`HealthPlanListResponse`](./src/warp_hr/types/benefits/health_plan_list_response.py) |
 
 ```python
-health_plan = client.benefits.health_plans.list(
-    limit="limit",
-    statuses=["active"],
-)
+health_plan = client.benefits.health_plans.list()
 ```
 
 #### Get Health Plan
@@ -148,20 +145,17 @@ List company retirement plans. Defaults to active plans. A plan whose effectiveE
 | Response | [`RetirementPlanListResponse`](./src/warp_hr/types/benefits/retirement_plan_list_response.py) |
 
 ```python
-retirement_plan = client.benefits.retirement_plans.list(
-    limit="limit",
-    statuses=["active"],
-)
+retirement_plan = client.benefits.retirement_plans.list()
 ```
 
 #### Create Retirement Plan
 
-Create a retirement plan for a company on the manual retirement channel.
+Create a retirement plan for a company on the manual or PayKonnect retirement channel.
 
 | Direction | Type |
 | --- | --- |
 | Request | [`RetirementPlanCreateParams`](./src/warp_hr/types/benefits/retirement_plan_create_params.py) |
-| Response | [`PublicRetirementPlan1`](./src/warp_hr/types/benefits/public_retirement_plan_1.py) |
+| Response | [`PublicRetirementPlan`](./src/warp_hr/types/benefits/public_retirement_plan.py) |
 
 ```python
 retirement_plan = client.benefits.retirement_plans.create(
@@ -187,7 +181,7 @@ retirement_plan = client.benefits.retirement_plans.get(
 
 #### Update Retirement Plan
 
-Update a retirement plan for a company on the manual retirement channel.
+Update a retirement plan for a company on the manual or PayKonnect retirement channel.
 
 | Direction | Type |
 | --- | --- |
@@ -214,10 +208,7 @@ List current payroll benefit deductions. Defaults to active deductions. A deduct
 | Response | [`DeductionListResponse`](./src/warp_hr/types/benefits/deduction_list_response.py) |
 
 ```python
-deduction = client.benefits.deductions.list(
-    limit="limit",
-    statuses=["active"],
-)
+deduction = client.benefits.deductions.list()
 ```
 
 #### Create Benefit Deduction
@@ -227,7 +218,7 @@ Create a benefit deduction for a worker.
 | Direction | Type |
 | --- | --- |
 | Request | [`DeductionCreateParams`](./src/warp_hr/types/benefits/deduction_create_params.py) |
-| Response | [`PublicBenefitDeduction1`](./src/warp_hr/types/benefits/public_benefit_deduction_1.py) |
+| Response | [`PublicBenefitDeduction`](./src/warp_hr/types/benefits/public_benefit_deduction.py) |
 
 ```python
 deduction = client.benefits.deductions.create(
@@ -479,9 +470,7 @@ List all departments for your company.
 | Response | [`DepartmentListResponse`](./src/warp_hr/types/department_list_response.py) |
 
 ```python
-department = client.departments.list(
-    limit="limit",
-)
+department = client.departments.list()
 ```
 
 ### Create Department
@@ -528,9 +517,7 @@ List current and retained company I-9 verifications in all workflow states, newe
 | Response | [`I9VerificationListResponse`](./src/warp_hr/types/i9_verification_list_response.py) |
 
 ```python
-i9_verification = client.i9_verifications.list(
-    limit="limit",
-)
+i9_verification = client.i9_verifications.list()
 ```
 
 ### Get I-9 verification
@@ -561,9 +548,7 @@ List stored worker bank accounts, newest first. Requires workers banking and pro
 | Response | [`BankAccountListResponse`](./src/warp_hr/types/bank_account_list_response.py) |
 
 ```python
-bank_account = client.bank_accounts.list(
-    limit="limit",
-)
+bank_account = client.bank_accounts.list()
 ```
 
 ### Get bank account
@@ -610,9 +595,7 @@ List the candidate offers for your company.
 | Response | [`OfferListResponse`](./src/warp_hr/types/offer_list_response.py) |
 
 ```python
-offer = client.offers.list(
-    limit="limit",
-)
+offer = client.offers.list()
 ```
 
 ### Create Offer
@@ -693,9 +676,7 @@ List pay rates visible to the API key. Results may be filtered by worker, effect
 | Response | [`PayRateListResponse`](./src/warp_hr/types/pay_rate_list_response.py) |
 
 ```python
-pay_rate = client.pay_rates.list(
-    limit="limit",
-)
+pay_rate = client.pay_rates.list()
 ```
 
 ### Get Pay Rate
@@ -764,7 +745,6 @@ List stored pay-split configurations, newest first. Defaults to active. Requires
 
 ```python
 pay_split = client.pay_splits.list(
-    limit="limit",
     statuses=["active"],
 )
 ```
@@ -797,9 +777,7 @@ List payroll summaries newest first with stable cursor ordering. Every amount in
 | Response | [`PublicPayrollList`](./src/warp_hr/types/public_payroll_list.py) |
 
 ```python
-payroll = client.payroll.list(
-    limit="limit",
-)
+payroll = client.payroll.list()
 ```
 
 ### Get Payroll
@@ -826,9 +804,7 @@ List per-worker paycheck summaries newest first with stable cursor ordering. By 
 | Response | [`PublicPaycheckList`](./src/warp_hr/types/public_paycheck_list.py) |
 
 ```python
-payroll = client.payroll.list_paychecks(
-    limit="limit",
-)
+payroll = client.payroll.list_paychecks()
 ```
 
 ### Get Paycheck
@@ -859,9 +835,7 @@ Time off assignments are mappings between workers and time off policies. Useful 
 | Response | [`TimeOffListAssignmentsResponse`](./src/warp_hr/types/time_off_list_assignments_response.py) |
 
 ```python
-time_off = client.time_off.list_assignments(
-    limit="limit",
-)
+time_off = client.time_off.list_assignments()
 ```
 
 ### List Time Off Balances
@@ -874,9 +848,7 @@ Get worker remaining time-off balances.
 | Response | [`TimeOffListBalancesResponse`](./src/warp_hr/types/time_off_list_balances_response.py) |
 
 ```python
-time_off = client.time_off.list_balances(
-    limit="limit",
-)
+time_off = client.time_off.list_balances()
 ```
 
 ### List Time Off Requests
@@ -889,9 +861,7 @@ Get the time off requests that workers in your company have made.
 | Response | [`TimeOffListRequestsResponse`](./src/warp_hr/types/time_off_list_requests_response.py) |
 
 ```python
-time_off = client.time_off.list_requests(
-    limit="limit",
-)
+time_off = client.time_off.list_requests()
 ```
 
 ### `TimeOff Policies`
@@ -908,9 +878,7 @@ Get the time off policies for your company
 | Response | [`PolicyListResponse`](./src/warp_hr/types/time_off/policy_list_response.py) |
 
 ```python
-policy = client.time_off.policies.list(
-    limit="limit",
-)
+policy = client.time_off.policies.list()
 ```
 
 #### Get Time Off Policy
@@ -995,9 +963,7 @@ List all workers. Workers include anyone employed by the company, whether US or 
 | Response | [`WorkerListResponse`](./src/warp_hr/types/worker_list_response.py) |
 
 ```python
-worker = client.workers.list(
-    limit="limit",
-)
+worker = client.workers.list()
 ```
 
 ### Create Employee
@@ -1074,9 +1040,7 @@ List all workplaces for your company.
 | Response | [`WorkplaceListResponse`](./src/warp_hr/types/workplace_list_response.py) |
 
 ```python
-workplace = client.workplaces.list(
-    limit="limit",
-)
+workplace = client.workplaces.list()
 ```
 
 ### Create Workplace

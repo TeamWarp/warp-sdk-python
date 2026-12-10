@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import httpx
 
-from typing import List, Optional
+from typing import List
 from typing_extensions import Literal
 from ..._types import SequenceNotStr
 
@@ -51,17 +51,18 @@ class TimeOffResource(SyncAPIResource):
     def list_assignments(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        policy_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        policy_ids: SequenceNotStr[str] | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> TimeOffListAssignmentsResponse:
         """
         Time off assignments are mappings between workers and time off policies. Useful for finding out which policies a worker is assigned to, or which workers are assigned to a given policy.
@@ -76,15 +77,14 @@ class TimeOffResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             TimeOffListAssignmentsResponse: Success
 
         Example:
             ```python
-            time_off = client.time_off.list_assignments(
-                limit="limit",
-            )
+            time_off = client.time_off.list_assignments()
             ```
         """
         return self._get(
@@ -94,6 +94,7 @@ class TimeOffResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {
                         "limit": limit,
@@ -111,19 +112,20 @@ class TimeOffResource(SyncAPIResource):
     def list_balances(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        policy_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        start_date: Optional[str] | Omit = omit,
-        end_date: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        policy_ids: SequenceNotStr[str] | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
+        start_date: str | Omit = omit,
+        end_date: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> TimeOffListBalancesResponse:
         """
         Get worker remaining time-off balances.
@@ -140,15 +142,14 @@ class TimeOffResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             TimeOffListBalancesResponse: Success
 
         Example:
             ```python
-            time_off = client.time_off.list_balances(
-                limit="limit",
-            )
+            time_off = client.time_off.list_balances()
             ```
         """
         return self._get(
@@ -158,6 +159,7 @@ class TimeOffResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {
                         "limit": limit,
@@ -177,22 +179,23 @@ class TimeOffResource(SyncAPIResource):
     def list_requests(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        statuses: Optional[List[Literal["pending", "approved", "denied"]]] | Omit = omit,
-        policy_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        starts_on_or_after: Optional[str] | Omit = omit,
-        starts_before: Optional[str] | Omit = omit,
-        ends_on_or_after: Optional[str] | Omit = omit,
-        ends_before: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        statuses: List[Literal["pending", "approved", "denied"]] | Omit = omit,
+        policy_ids: SequenceNotStr[str] | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
+        starts_on_or_after: str | Omit = omit,
+        starts_before: str | Omit = omit,
+        ends_on_or_after: str | Omit = omit,
+        ends_before: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> TimeOffListRequestsResponse:
         """
         Get the time off requests that workers in your company have made.
@@ -212,15 +215,14 @@ class TimeOffResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             TimeOffListRequestsResponse: Success
 
         Example:
             ```python
-            time_off = client.time_off.list_requests(
-                limit="limit",
-            )
+            time_off = client.time_off.list_requests()
             ```
         """
         return self._get(
@@ -230,6 +232,7 @@ class TimeOffResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {
                         "limit": limit,
@@ -266,17 +269,18 @@ class AsyncTimeOffResource(AsyncAPIResource):
     async def list_assignments(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        policy_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        policy_ids: SequenceNotStr[str] | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> TimeOffListAssignmentsResponse:
         """
         Time off assignments are mappings between workers and time off policies. Useful for finding out which policies a worker is assigned to, or which workers are assigned to a given policy.
@@ -291,15 +295,14 @@ class AsyncTimeOffResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             TimeOffListAssignmentsResponse: Success
 
         Example:
             ```python
-            time_off = await client.time_off.list_assignments(
-                limit="limit",
-            )
+            time_off = await client.time_off.list_assignments()
             ```
         """
         return await self._get(
@@ -309,6 +312,7 @@ class AsyncTimeOffResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {
                         "limit": limit,
@@ -326,19 +330,20 @@ class AsyncTimeOffResource(AsyncAPIResource):
     async def list_balances(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        policy_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        start_date: Optional[str] | Omit = omit,
-        end_date: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        policy_ids: SequenceNotStr[str] | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
+        start_date: str | Omit = omit,
+        end_date: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> TimeOffListBalancesResponse:
         """
         Get worker remaining time-off balances.
@@ -355,15 +360,14 @@ class AsyncTimeOffResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             TimeOffListBalancesResponse: Success
 
         Example:
             ```python
-            time_off = await client.time_off.list_balances(
-                limit="limit",
-            )
+            time_off = await client.time_off.list_balances()
             ```
         """
         return await self._get(
@@ -373,6 +377,7 @@ class AsyncTimeOffResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {
                         "limit": limit,
@@ -392,22 +397,23 @@ class AsyncTimeOffResource(AsyncAPIResource):
     async def list_requests(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        statuses: Optional[List[Literal["pending", "approved", "denied"]]] | Omit = omit,
-        policy_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        starts_on_or_after: Optional[str] | Omit = omit,
-        starts_before: Optional[str] | Omit = omit,
-        ends_on_or_after: Optional[str] | Omit = omit,
-        ends_before: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        statuses: List[Literal["pending", "approved", "denied"]] | Omit = omit,
+        policy_ids: SequenceNotStr[str] | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
+        starts_on_or_after: str | Omit = omit,
+        starts_before: str | Omit = omit,
+        ends_on_or_after: str | Omit = omit,
+        ends_before: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> TimeOffListRequestsResponse:
         """
         Get the time off requests that workers in your company have made.
@@ -427,15 +433,14 @@ class AsyncTimeOffResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             TimeOffListRequestsResponse: Success
 
         Example:
             ```python
-            time_off = await client.time_off.list_requests(
-                limit="limit",
-            )
+            time_off = await client.time_off.list_requests()
             ```
         """
         return await self._get(
@@ -445,6 +450,7 @@ class AsyncTimeOffResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {
                         "limit": limit,

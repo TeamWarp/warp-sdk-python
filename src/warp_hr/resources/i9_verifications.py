@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import httpx
 
-from typing import List, Optional
+from typing import List
 from typing_extensions import Literal
 from .._types import SequenceNotStr
 
@@ -38,17 +38,18 @@ class I9VerificationsResource(SyncAPIResource):
     def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        statuses: Optional[List[Literal["not_started", "awaiting_worker", "awaiting_admin", "verified"]]] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
+        statuses: List[Literal["not_started", "awaiting_worker", "awaiting_admin", "verified"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> I9VerificationListResponse:
         """
         List current and retained company I-9 verifications in all workflow states, newest first. The API key must have workers profile and compliance read scope.
@@ -63,15 +64,14 @@ class I9VerificationsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             I9VerificationListResponse: Success
 
         Example:
             ```python
-            i9_verification = client.i9_verifications.list(
-                limit="limit",
-            )
+            i9_verification = client.i9_verifications.list()
             ```
         """
         return self._get(
@@ -81,6 +81,7 @@ class I9VerificationsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {
                         "limit": limit,
@@ -105,6 +106,7 @@ class I9VerificationsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PublicI9Verification:
         """
         Get a specific I-9 verification by its id. The API key must have workers profile and compliance read scope.
@@ -115,6 +117,7 @@ class I9VerificationsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PublicI9Verification
@@ -131,7 +134,11 @@ class I9VerificationsResource(SyncAPIResource):
         return self._get(
             path_template("/v1/i9_verifications/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PublicI9Verification,
         )
@@ -149,17 +156,18 @@ class AsyncI9VerificationsResource(AsyncAPIResource):
     async def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        statuses: Optional[List[Literal["not_started", "awaiting_worker", "awaiting_admin", "verified"]]] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
+        statuses: List[Literal["not_started", "awaiting_worker", "awaiting_admin", "verified"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> I9VerificationListResponse:
         """
         List current and retained company I-9 verifications in all workflow states, newest first. The API key must have workers profile and compliance read scope.
@@ -174,15 +182,14 @@ class AsyncI9VerificationsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             I9VerificationListResponse: Success
 
         Example:
             ```python
-            i9_verification = await client.i9_verifications.list(
-                limit="limit",
-            )
+            i9_verification = await client.i9_verifications.list()
             ```
         """
         return await self._get(
@@ -192,6 +199,7 @@ class AsyncI9VerificationsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {
                         "limit": limit,
@@ -216,6 +224,7 @@ class AsyncI9VerificationsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PublicI9Verification:
         """
         Get a specific I-9 verification by its id. The API key must have workers profile and compliance read scope.
@@ -226,6 +235,7 @@ class AsyncI9VerificationsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PublicI9Verification
@@ -242,7 +252,11 @@ class AsyncI9VerificationsResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/i9_verifications/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PublicI9Verification,
         )

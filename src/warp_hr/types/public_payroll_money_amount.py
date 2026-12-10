@@ -4,20 +4,17 @@ from .._models import BaseModel
 
 from .public_payroll_currency import PublicPayrollCurrency
 
-__all__ = ["PublicPayrollMoneyAmount", "Currency"]
-
-
-class Currency(BaseModel):
-    pass
+__all__ = ["PublicPayrollMoneyAmount"]
 
 
 class PublicPayrollMoneyAmount(BaseModel):
-    """The gross earnings attributed to this line in the amount's currency."""
+    """An amount in ISO currency minor units with a server-formatted display value."""
 
     amount: int
     """minor units — cents, e.g. 2345 for $23.45"""
 
-    currency: Currency
+    currency: PublicPayrollCurrency
+    """The ISO 4217 currency of this amount."""
 
     display: str
     """The server-formatted display string for the amount in its currency."""

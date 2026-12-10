@@ -54,6 +54,7 @@ class WorkersResource(SyncAPIResource):
         last_name: str | Omit = omit,
         preferred_name: Optional[str] | Omit = omit,
         t_shirt_size: Optional[Literal["XS", "S", "M", "L", "XL", "XXL", "XXXL"]] | Omit = omit,
+        dietary_restrictions: worker_update_params.DietaryRestrictions | Omit = omit,
         email: str | Omit = omit,
         work_email: Optional[str] | Omit = omit,
         phone: str | Omit = omit,
@@ -75,6 +76,7 @@ class WorkersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WorkerUpdateResponse:
         """
         Update a worker and return the updated worker object. Omitted fields remain unchanged. Requires workers:profile write, plus read access to any referenced department, level, or workplace. See individual fields for update restrictions.
@@ -85,6 +87,7 @@ class WorkersResource(SyncAPIResource):
             last_name: Body parameter.
             preferred_name: Body parameter.
             t_shirt_size: Body parameter.
+            dietary_restrictions: Body parameter.
             email: An email with a reasonably valid regex (based on RFC 5321 atext characters)
             work_email: An email with a reasonably valid regex (based on RFC 5321 atext characters)
             phone: Body parameter.
@@ -104,6 +107,7 @@ class WorkersResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WorkerUpdateResponse
@@ -125,6 +129,7 @@ class WorkersResource(SyncAPIResource):
                     "last_name": last_name,
                     "preferred_name": preferred_name,
                     "t_shirt_size": t_shirt_size,
+                    "dietary_restrictions": dietary_restrictions,
                     "email": email,
                     "work_email": work_email,
                     "phone": phone,
@@ -144,7 +149,11 @@ class WorkersResource(SyncAPIResource):
                 worker_update_params.WorkerUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WorkerUpdateResponse,
         )
@@ -159,6 +168,7 @@ class WorkersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WorkerGetResponse:
         """
         Get a specific worker by ID.
@@ -169,6 +179,7 @@ class WorkersResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WorkerGetResponse
@@ -185,7 +196,11 @@ class WorkersResource(SyncAPIResource):
         return self._get(
             path_template("/v1/workers/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WorkerGetResponse,
         )
@@ -200,6 +215,7 @@ class WorkersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> None:
         """
         Delete a worker. Only workers who have not yet completed onboarding can be deleted. Active workers must be properly offboarded.
@@ -210,6 +226,7 @@ class WorkersResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             <No Content>
@@ -227,7 +244,11 @@ class WorkersResource(SyncAPIResource):
         return self._delete(
             path_template("/v1/workers/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=NoneType,
         )
@@ -242,6 +263,7 @@ class WorkersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WorkerRevealSsnResponse:
         """
         Reveal full Social Security numbers for up to 50 workers. Requires the workers:pii read scope. Results preserve request order and use null when a worker has no SSN on file. The request fails if any worker is not found, emits one audit event per worker, and returns Cache-Control: private, no-store.
@@ -252,6 +274,7 @@ class WorkersResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WorkerRevealSsnResponse: Success
@@ -270,7 +293,11 @@ class WorkersResource(SyncAPIResource):
                 worker_reveal_ssn_params.WorkerRevealSsnParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WorkerRevealSsnResponse,
         )
@@ -278,19 +305,19 @@ class WorkersResource(SyncAPIResource):
     def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        statuses: Optional[List[Literal["draft", "invited", "onboarding", "active", "offboarding", "inactive"]]]
-        | Omit = omit,
-        types: Optional[List[Literal["employee", "contractor"]]] | Omit = omit,
-        work_email: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        statuses: List[Literal["draft", "invited", "onboarding", "active", "offboarding", "inactive"]] | Omit = omit,
+        types: List[Literal["employee", "contractor"]] | Omit = omit,
+        work_email: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WorkerListResponse:
         """
         List all workers. Workers include anyone employed by the company, whether US or international, full-time employees or contractors.
@@ -306,15 +333,14 @@ class WorkersResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WorkerListResponse: Success
 
         Example:
             ```python
-            worker = client.workers.list(
-                limit="limit",
-            )
+            worker = client.workers.list()
             ```
         """
         return self._get(
@@ -324,6 +350,7 @@ class WorkersResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {
                         "limit": limit,
@@ -364,6 +391,7 @@ class WorkersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WorkerCreateEmployeeResponse:
         """
         Create a new US employee. The worker will be created in draft status and must be invited separately via the invite endpoint. If hiring in a state without an existing tax registration, you must specify the stateRegistration field.
@@ -388,6 +416,7 @@ class WorkersResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WorkerCreateEmployeeResponse
@@ -430,7 +459,11 @@ class WorkersResource(SyncAPIResource):
                 worker_create_employee_params.WorkerCreateEmployeeParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WorkerCreateEmployeeResponse,
         )
@@ -711,6 +744,7 @@ class WorkersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WorkerCreateContractorResponse:
         """
         Create a new contractor. The worker will be created in draft status and must be invited separately via the invite endpoint. For business contractors, the businessName field is required.
@@ -735,6 +769,7 @@ class WorkersResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WorkerCreateContractorResponse
@@ -777,7 +812,11 @@ class WorkersResource(SyncAPIResource):
                 worker_create_contractor_params.WorkerCreateContractorParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WorkerCreateContractorResponse,
         )
@@ -792,6 +831,7 @@ class WorkersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WorkerInviteResponse:
         """
         Send or resend the worker invite so they can accept and complete onboarding to Warp. If the worker has already been invited, the invite will be resent with extended validity.
@@ -802,6 +842,7 @@ class WorkersResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WorkerInviteResponse
@@ -818,7 +859,11 @@ class WorkersResource(SyncAPIResource):
         return self._post(
             path_template("/v1/workers/{id}/invite", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WorkerInviteResponse,
         )
@@ -841,6 +886,7 @@ class AsyncWorkersResource(AsyncAPIResource):
         last_name: str | Omit = omit,
         preferred_name: Optional[str] | Omit = omit,
         t_shirt_size: Optional[Literal["XS", "S", "M", "L", "XL", "XXL", "XXXL"]] | Omit = omit,
+        dietary_restrictions: worker_update_params.DietaryRestrictions | Omit = omit,
         email: str | Omit = omit,
         work_email: Optional[str] | Omit = omit,
         phone: str | Omit = omit,
@@ -862,6 +908,7 @@ class AsyncWorkersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WorkerUpdateResponse:
         """
         Update a worker and return the updated worker object. Omitted fields remain unchanged. Requires workers:profile write, plus read access to any referenced department, level, or workplace. See individual fields for update restrictions.
@@ -872,6 +919,7 @@ class AsyncWorkersResource(AsyncAPIResource):
             last_name: Body parameter.
             preferred_name: Body parameter.
             t_shirt_size: Body parameter.
+            dietary_restrictions: Body parameter.
             email: An email with a reasonably valid regex (based on RFC 5321 atext characters)
             work_email: An email with a reasonably valid regex (based on RFC 5321 atext characters)
             phone: Body parameter.
@@ -891,6 +939,7 @@ class AsyncWorkersResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WorkerUpdateResponse
@@ -912,6 +961,7 @@ class AsyncWorkersResource(AsyncAPIResource):
                     "last_name": last_name,
                     "preferred_name": preferred_name,
                     "t_shirt_size": t_shirt_size,
+                    "dietary_restrictions": dietary_restrictions,
                     "email": email,
                     "work_email": work_email,
                     "phone": phone,
@@ -931,7 +981,11 @@ class AsyncWorkersResource(AsyncAPIResource):
                 worker_update_params.WorkerUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WorkerUpdateResponse,
         )
@@ -946,6 +1000,7 @@ class AsyncWorkersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WorkerGetResponse:
         """
         Get a specific worker by ID.
@@ -956,6 +1011,7 @@ class AsyncWorkersResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WorkerGetResponse
@@ -972,7 +1028,11 @@ class AsyncWorkersResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/workers/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WorkerGetResponse,
         )
@@ -987,6 +1047,7 @@ class AsyncWorkersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> None:
         """
         Delete a worker. Only workers who have not yet completed onboarding can be deleted. Active workers must be properly offboarded.
@@ -997,6 +1058,7 @@ class AsyncWorkersResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             <No Content>
@@ -1014,7 +1076,11 @@ class AsyncWorkersResource(AsyncAPIResource):
         return await self._delete(
             path_template("/v1/workers/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=NoneType,
         )
@@ -1029,6 +1095,7 @@ class AsyncWorkersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WorkerRevealSsnResponse:
         """
         Reveal full Social Security numbers for up to 50 workers. Requires the workers:pii read scope. Results preserve request order and use null when a worker has no SSN on file. The request fails if any worker is not found, emits one audit event per worker, and returns Cache-Control: private, no-store.
@@ -1039,6 +1106,7 @@ class AsyncWorkersResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WorkerRevealSsnResponse: Success
@@ -1057,7 +1125,11 @@ class AsyncWorkersResource(AsyncAPIResource):
                 worker_reveal_ssn_params.WorkerRevealSsnParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WorkerRevealSsnResponse,
         )
@@ -1065,19 +1137,19 @@ class AsyncWorkersResource(AsyncAPIResource):
     async def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        statuses: Optional[List[Literal["draft", "invited", "onboarding", "active", "offboarding", "inactive"]]]
-        | Omit = omit,
-        types: Optional[List[Literal["employee", "contractor"]]] | Omit = omit,
-        work_email: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        statuses: List[Literal["draft", "invited", "onboarding", "active", "offboarding", "inactive"]] | Omit = omit,
+        types: List[Literal["employee", "contractor"]] | Omit = omit,
+        work_email: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WorkerListResponse:
         """
         List all workers. Workers include anyone employed by the company, whether US or international, full-time employees or contractors.
@@ -1093,15 +1165,14 @@ class AsyncWorkersResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WorkerListResponse: Success
 
         Example:
             ```python
-            worker = await client.workers.list(
-                limit="limit",
-            )
+            worker = await client.workers.list()
             ```
         """
         return await self._get(
@@ -1111,6 +1182,7 @@ class AsyncWorkersResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {
                         "limit": limit,
@@ -1151,6 +1223,7 @@ class AsyncWorkersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WorkerCreateEmployeeResponse:
         """
         Create a new US employee. The worker will be created in draft status and must be invited separately via the invite endpoint. If hiring in a state without an existing tax registration, you must specify the stateRegistration field.
@@ -1175,6 +1248,7 @@ class AsyncWorkersResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WorkerCreateEmployeeResponse
@@ -1217,7 +1291,11 @@ class AsyncWorkersResource(AsyncAPIResource):
                 worker_create_employee_params.WorkerCreateEmployeeParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WorkerCreateEmployeeResponse,
         )
@@ -1498,6 +1576,7 @@ class AsyncWorkersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WorkerCreateContractorResponse:
         """
         Create a new contractor. The worker will be created in draft status and must be invited separately via the invite endpoint. For business contractors, the businessName field is required.
@@ -1522,6 +1601,7 @@ class AsyncWorkersResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WorkerCreateContractorResponse
@@ -1564,7 +1644,11 @@ class AsyncWorkersResource(AsyncAPIResource):
                 worker_create_contractor_params.WorkerCreateContractorParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WorkerCreateContractorResponse,
         )
@@ -1579,6 +1663,7 @@ class AsyncWorkersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WorkerInviteResponse:
         """
         Send or resend the worker invite so they can accept and complete onboarding to Warp. If the worker has already been invited, the invite will be resent with extended validity.
@@ -1589,6 +1674,7 @@ class AsyncWorkersResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WorkerInviteResponse
@@ -1605,7 +1691,11 @@ class AsyncWorkersResource(AsyncAPIResource):
         return await self._post(
             path_template("/v1/workers/{id}/invite", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WorkerInviteResponse,
         )

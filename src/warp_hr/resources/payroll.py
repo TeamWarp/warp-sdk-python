@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import httpx
 
-from typing import List, Optional
+from typing import List
 from typing_extensions import Literal
 from .._types import SequenceNotStr
 
@@ -47,23 +47,24 @@ class PayrollResource(SyncAPIResource):
     def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        types: Optional[List[PublicPayrollType]] | Omit = omit,
-        subtypes: Optional[List[PublicPayrollSubtype]] | Omit = omit,
-        statuses: Optional[List[PublicPayrollStatus]] | Omit = omit,
-        pay_frequencies: Optional[List[PublicPayFrequency]] | Omit = omit,
-        payday_on_or_after: Optional[str] | Omit = omit,
-        payday_before: Optional[str] | Omit = omit,
-        pay_period_end_on_or_after: Optional[str] | Omit = omit,
-        pay_period_end_before: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        types: List[PublicPayrollType] | Omit = omit,
+        subtypes: List[PublicPayrollSubtype] | Omit = omit,
+        statuses: List[PublicPayrollStatus] | Omit = omit,
+        pay_frequencies: List[PublicPayFrequency] | Omit = omit,
+        payday_on_or_after: str | Omit = omit,
+        payday_before: str | Omit = omit,
+        pay_period_end_on_or_after: str | Omit = omit,
+        pay_period_end_before: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PublicPayrollList:
         """
         List payroll summaries newest first with stable cursor ordering. Every amount in totals is expressed in fundingCurrency, the currency the employer uses to fund the payroll. Line-derived categories are converted and rounded per paycheck before aggregation, while netPay remains provider-authoritative. Payroll type visibility follows the API key permissions. All lifecycle statuses are included unless statuses are provided.
@@ -84,15 +85,14 @@ class PayrollResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PublicPayrollList
 
         Example:
             ```python
-            payroll = client.payroll.list(
-                limit="limit",
-            )
+            payroll = client.payroll.list()
             ```
         """
         return self._get(
@@ -102,6 +102,7 @@ class PayrollResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {
                         "limit": limit,
@@ -132,6 +133,7 @@ class PayrollResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PublicPayrollDetail:
         """
         Get a payroll by id. Every amount in totals is expressed in fundingCurrency, the currency the employer uses to fund the payroll. Line-derived categories are converted and rounded per paycheck before aggregation, while netPay remains provider-authoritative. Missing, foreign, unauthorized, or unavailable payrolls return 404.
@@ -142,6 +144,7 @@ class PayrollResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PublicPayrollDetail
@@ -158,7 +161,11 @@ class PayrollResource(SyncAPIResource):
         return self._get(
             path_template("/v1/payrolls/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PublicPayrollDetail,
         )
@@ -166,25 +173,26 @@ class PayrollResource(SyncAPIResource):
     def list_paychecks(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        payroll_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        worker_types: Optional[List[Literal["us_w2", "us_1099", "global_contractor", "eor_employee"]]] | Omit = omit,
-        payroll_types: Optional[List[PublicPayrollType]] | Omit = omit,
-        statuses: Optional[List[PublicPaycheckStatus]] | Omit = omit,
-        payment_methods: Optional[List[PublicPaycheckPaymentMethod]] | Omit = omit,
-        compensation_currencies: Optional[List[PublicPayrollCurrency]] | Omit = omit,
-        pay_frequencies: Optional[List[PublicPayFrequency]] | Omit = omit,
-        payday_on_or_after: Optional[str] | Omit = omit,
-        payday_before: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        payroll_ids: SequenceNotStr[str] | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
+        worker_types: List[Literal["us_w2", "us_1099", "global_contractor", "eor_employee"]] | Omit = omit,
+        payroll_types: List[PublicPayrollType] | Omit = omit,
+        statuses: List[PublicPaycheckStatus] | Omit = omit,
+        payment_methods: List[PublicPaycheckPaymentMethod] | Omit = omit,
+        compensation_currencies: List[PublicPayrollCurrency] | Omit = omit,
+        pay_frequencies: List[PublicPayFrequency] | Omit = omit,
+        payday_on_or_after: str | Omit = omit,
+        payday_before: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PublicPaycheckList:
         """
         List per-worker paycheck summaries newest first with stable cursor ordering. By default, the response includes every worker type visible to the API key, including US W-2 employees, US 1099 contractors, and global contractors; use workerTypes to narrow the results. Payroll type visibility follows the API key permissions. All lifecycle statuses are included unless statuses are provided.
@@ -207,15 +215,14 @@ class PayrollResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PublicPaycheckList
 
         Example:
             ```python
-            payroll = client.payroll.list_paychecks(
-                limit="limit",
-            )
+            payroll = client.payroll.list_paychecks()
             ```
         """
         return self._get(
@@ -225,6 +232,7 @@ class PayrollResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {
                         "limit": limit,
@@ -257,6 +265,7 @@ class PayrollResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PublicPaycheckDetail:
         """
         Get a paycheck by id. All worker types use the same paycheck schema. Categories that do not apply to a worker are represented by zero-valued totals and empty line-item arrays. For example, a US 1099 contractor with no applicable payroll taxes returns zero `workerTaxes` and `employerTaxes` totals and an empty `taxes` array. Missing, foreign, unauthorized, or unavailable paychecks return 404.
@@ -267,6 +276,7 @@ class PayrollResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PublicPaycheckDetail
@@ -283,7 +293,11 @@ class PayrollResource(SyncAPIResource):
         return self._get(
             path_template("/v1/paychecks/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PublicPaycheckDetail,
         )
@@ -301,23 +315,24 @@ class AsyncPayrollResource(AsyncAPIResource):
     async def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        types: Optional[List[PublicPayrollType]] | Omit = omit,
-        subtypes: Optional[List[PublicPayrollSubtype]] | Omit = omit,
-        statuses: Optional[List[PublicPayrollStatus]] | Omit = omit,
-        pay_frequencies: Optional[List[PublicPayFrequency]] | Omit = omit,
-        payday_on_or_after: Optional[str] | Omit = omit,
-        payday_before: Optional[str] | Omit = omit,
-        pay_period_end_on_or_after: Optional[str] | Omit = omit,
-        pay_period_end_before: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        types: List[PublicPayrollType] | Omit = omit,
+        subtypes: List[PublicPayrollSubtype] | Omit = omit,
+        statuses: List[PublicPayrollStatus] | Omit = omit,
+        pay_frequencies: List[PublicPayFrequency] | Omit = omit,
+        payday_on_or_after: str | Omit = omit,
+        payday_before: str | Omit = omit,
+        pay_period_end_on_or_after: str | Omit = omit,
+        pay_period_end_before: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PublicPayrollList:
         """
         List payroll summaries newest first with stable cursor ordering. Every amount in totals is expressed in fundingCurrency, the currency the employer uses to fund the payroll. Line-derived categories are converted and rounded per paycheck before aggregation, while netPay remains provider-authoritative. Payroll type visibility follows the API key permissions. All lifecycle statuses are included unless statuses are provided.
@@ -338,15 +353,14 @@ class AsyncPayrollResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PublicPayrollList
 
         Example:
             ```python
-            payroll = await client.payroll.list(
-                limit="limit",
-            )
+            payroll = await client.payroll.list()
             ```
         """
         return await self._get(
@@ -356,6 +370,7 @@ class AsyncPayrollResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {
                         "limit": limit,
@@ -386,6 +401,7 @@ class AsyncPayrollResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PublicPayrollDetail:
         """
         Get a payroll by id. Every amount in totals is expressed in fundingCurrency, the currency the employer uses to fund the payroll. Line-derived categories are converted and rounded per paycheck before aggregation, while netPay remains provider-authoritative. Missing, foreign, unauthorized, or unavailable payrolls return 404.
@@ -396,6 +412,7 @@ class AsyncPayrollResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PublicPayrollDetail
@@ -412,7 +429,11 @@ class AsyncPayrollResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/payrolls/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PublicPayrollDetail,
         )
@@ -420,25 +441,26 @@ class AsyncPayrollResource(AsyncAPIResource):
     async def list_paychecks(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        payroll_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        worker_ids: Optional[SequenceNotStr[str]] | Omit = omit,
-        worker_types: Optional[List[Literal["us_w2", "us_1099", "global_contractor", "eor_employee"]]] | Omit = omit,
-        payroll_types: Optional[List[PublicPayrollType]] | Omit = omit,
-        statuses: Optional[List[PublicPaycheckStatus]] | Omit = omit,
-        payment_methods: Optional[List[PublicPaycheckPaymentMethod]] | Omit = omit,
-        compensation_currencies: Optional[List[PublicPayrollCurrency]] | Omit = omit,
-        pay_frequencies: Optional[List[PublicPayFrequency]] | Omit = omit,
-        payday_on_or_after: Optional[str] | Omit = omit,
-        payday_before: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        payroll_ids: SequenceNotStr[str] | Omit = omit,
+        worker_ids: SequenceNotStr[str] | Omit = omit,
+        worker_types: List[Literal["us_w2", "us_1099", "global_contractor", "eor_employee"]] | Omit = omit,
+        payroll_types: List[PublicPayrollType] | Omit = omit,
+        statuses: List[PublicPaycheckStatus] | Omit = omit,
+        payment_methods: List[PublicPaycheckPaymentMethod] | Omit = omit,
+        compensation_currencies: List[PublicPayrollCurrency] | Omit = omit,
+        pay_frequencies: List[PublicPayFrequency] | Omit = omit,
+        payday_on_or_after: str | Omit = omit,
+        payday_before: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PublicPaycheckList:
         """
         List per-worker paycheck summaries newest first with stable cursor ordering. By default, the response includes every worker type visible to the API key, including US W-2 employees, US 1099 contractors, and global contractors; use workerTypes to narrow the results. Payroll type visibility follows the API key permissions. All lifecycle statuses are included unless statuses are provided.
@@ -461,15 +483,14 @@ class AsyncPayrollResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PublicPaycheckList
 
         Example:
             ```python
-            payroll = await client.payroll.list_paychecks(
-                limit="limit",
-            )
+            payroll = await client.payroll.list_paychecks()
             ```
         """
         return await self._get(
@@ -479,6 +500,7 @@ class AsyncPayrollResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {
                         "limit": limit,
@@ -511,6 +533,7 @@ class AsyncPayrollResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PublicPaycheckDetail:
         """
         Get a paycheck by id. All worker types use the same paycheck schema. Categories that do not apply to a worker are represented by zero-valued totals and empty line-item arrays. For example, a US 1099 contractor with no applicable payroll taxes returns zero `workerTaxes` and `employerTaxes` totals and an empty `taxes` array. Missing, foreign, unauthorized, or unavailable paychecks return 404.
@@ -521,6 +544,7 @@ class AsyncPayrollResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PublicPaycheckDetail
@@ -537,7 +561,11 @@ class AsyncPayrollResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/paychecks/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PublicPaycheckDetail,
         )
