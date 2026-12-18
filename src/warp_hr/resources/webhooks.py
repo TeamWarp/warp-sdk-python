@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import json
 from typing import Mapping, cast
+from typing_extensions import Annotated
 
 from .._types import HeadersLike
-from .._utils import get_required_header
+from .._utils import PropertyInfo, get_required_header
 from .._models import construct_type
 from .._resource import SyncAPIResource, AsyncAPIResource
+from .._exceptions import EmptyWebhookSecretError
 from .._webhook_verify import verify_webhook_signature
 from ..types.parsed_webhook_event import ParsedWebhookEvent
 
@@ -32,7 +34,7 @@ class WebhooksResource(SyncAPIResource):
         except ValueError:
             empty_key = False
         if empty_key:
-            raise ValueError("Cannot verify a webhook with a key that decodes to an empty key")
+            raise EmptyWebhookSecretError("Cannot verify a webhook with a key that decodes to an empty key")
 
         if not isinstance(headers, dict):
             headers = dict(headers)
@@ -42,7 +44,7 @@ class WebhooksResource(SyncAPIResource):
         return cast(
             ParsedWebhookEvent,
             construct_type(
-                type_=ParsedWebhookEvent,
+                type_=Annotated[ParsedWebhookEvent, PropertyInfo(discriminator="type")],
                 value=json.loads(payload),
             ),
         )
@@ -67,7 +69,7 @@ class WebhooksResource(SyncAPIResource):
         except ValueError:
             empty_key = False
         if empty_key:
-            raise ValueError("Cannot verify a webhook with a key that decodes to an empty key")
+            raise EmptyWebhookSecretError("Cannot verify a webhook with a key that decodes to an empty key")
 
         signed_headers = {
             "webhook-id": get_required_header(headers, "webhook-id"),
@@ -84,7 +86,7 @@ class WebhooksResource(SyncAPIResource):
         return cast(
             ParsedWebhookEvent,
             construct_type(
-                type_=ParsedWebhookEvent,
+                type_=Annotated[ParsedWebhookEvent, PropertyInfo(discriminator="type")],
                 value=json.loads(payload),
             ),
         )
@@ -107,7 +109,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
         except ValueError:
             empty_key = False
         if empty_key:
-            raise ValueError("Cannot verify a webhook with a key that decodes to an empty key")
+            raise EmptyWebhookSecretError("Cannot verify a webhook with a key that decodes to an empty key")
 
         if not isinstance(headers, dict):
             headers = dict(headers)
@@ -117,7 +119,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
         return cast(
             ParsedWebhookEvent,
             construct_type(
-                type_=ParsedWebhookEvent,
+                type_=Annotated[ParsedWebhookEvent, PropertyInfo(discriminator="type")],
                 value=json.loads(payload),
             ),
         )
@@ -142,7 +144,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
         except ValueError:
             empty_key = False
         if empty_key:
-            raise ValueError("Cannot verify a webhook with a key that decodes to an empty key")
+            raise EmptyWebhookSecretError("Cannot verify a webhook with a key that decodes to an empty key")
 
         signed_headers = {
             "webhook-id": get_required_header(headers, "webhook-id"),
@@ -159,7 +161,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
         return cast(
             ParsedWebhookEvent,
             construct_type(
-                type_=ParsedWebhookEvent,
+                type_=Annotated[ParsedWebhookEvent, PropertyInfo(discriminator="type")],
                 value=json.loads(payload),
             ),
         )

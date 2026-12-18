@@ -1,27 +1,12 @@
 # File generated from our OpenAPI spec by Scalar. See README.md for details.
 
-from __future__ import annotations
-
-from typing import Optional
-
 from pydantic import Field as FieldInfo
 
 from .._models import BaseModel
 
 from .public_paycheck_summary_currency_totals import PublicPaycheckSummaryCurrencyTotals
 
-__all__ = ["PublicPaycheckSummaryTotals", "InFundingCurrency", "InFundingCurrencyCurrency"]
-
-
-class InFundingCurrencyCurrency(BaseModel):
-    pass
-
-
-class InFundingCurrency(BaseModel):
-    currency: InFundingCurrencyCurrency
-
-    net_pay: Optional[object] = FieldInfo(alias="netPay", default=None)
-    """Calculated net pay after reimbursements, worker taxes, deductions, and benefit contributions. It excludes payment execution fees and may differ from the amount the worker ultimately receives. Null in both calculation and funding currencies until net pay is known in both."""
+__all__ = ["PublicPaycheckSummaryTotals"]
 
 
 class PublicPaycheckSummaryTotals(BaseModel):
@@ -29,4 +14,5 @@ class PublicPaycheckSummaryTotals(BaseModel):
 
     by_currency: object = FieldInfo(alias="byCurrency")
 
-    in_funding_currency: InFundingCurrency = FieldInfo(alias="inFundingCurrency")
+    in_funding_currency: PublicPaycheckSummaryCurrencyTotals = FieldInfo(alias="inFundingCurrency")
+    """Authoritative totals converted to the parent payroll funding currency after per-currency subtotaling and rounding."""

@@ -4,8 +4,6 @@ from __future__ import annotations
 
 import httpx
 
-from typing import Optional
-
 from ..._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
 from ..._utils import path_template, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
@@ -36,15 +34,16 @@ class PoliciesResource(SyncAPIResource):
     def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PolicyListResponse:
         """
         Get the time off policies for your company
@@ -57,15 +56,14 @@ class PoliciesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PolicyListResponse: Success
 
         Example:
             ```python
-            policy = client.time_off.policies.list(
-                limit="limit",
-            )
+            policy = client.time_off.policies.list()
             ```
         """
         return self._get(
@@ -75,6 +73,7 @@ class PoliciesResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"limit": limit, "after_id": after_id, "before_id": before_id}, policy_list_params.PolicyListParams
                 ),
@@ -92,6 +91,7 @@ class PoliciesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PolicyGetResponse:
         """
         Get a specific time off policy by id
@@ -102,6 +102,7 @@ class PoliciesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PolicyGetResponse: Success
@@ -118,7 +119,11 @@ class PoliciesResource(SyncAPIResource):
         return self._get(
             path_template("/v1/time_off/policies/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PolicyGetResponse,
         )
@@ -136,15 +141,16 @@ class AsyncPoliciesResource(AsyncAPIResource):
     async def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PolicyListResponse:
         """
         Get the time off policies for your company
@@ -157,15 +163,14 @@ class AsyncPoliciesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PolicyListResponse: Success
 
         Example:
             ```python
-            policy = await client.time_off.policies.list(
-                limit="limit",
-            )
+            policy = await client.time_off.policies.list()
             ```
         """
         return await self._get(
@@ -175,6 +180,7 @@ class AsyncPoliciesResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"limit": limit, "after_id": after_id, "before_id": before_id}, policy_list_params.PolicyListParams
                 ),
@@ -192,6 +198,7 @@ class AsyncPoliciesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PolicyGetResponse:
         """
         Get a specific time off policy by id
@@ -202,6 +209,7 @@ class AsyncPoliciesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PolicyGetResponse: Success
@@ -218,7 +226,11 @@ class AsyncPoliciesResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/time_off/policies/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PolicyGetResponse,
         )

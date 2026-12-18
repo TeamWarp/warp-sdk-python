@@ -12,11 +12,7 @@ from .benefits.public_worker_reference import PublicWorkerReference
 from .public_pay_split_status import PublicPaySplitStatus
 from .public_pay_split_percentage_allocation import PublicPaySplitPercentageAllocation
 
-__all__ = ["PublicPercentagePaySplit", "Status"]
-
-
-class Status(BaseModel):
-    pass
+__all__ = ["PublicPercentagePaySplit"]
 
 
 class PublicPercentagePaySplit(BaseModel):
@@ -26,7 +22,8 @@ class PublicPercentagePaySplit(BaseModel):
     worker: PublicWorkerReference
     """Basic identifying information for a worker associated with another resource."""
 
-    status: Status
+    status: PublicPaySplitStatus
+    """Whether this is the worker’s currently active stored configuration, not a provider execution status."""
 
     created_at: datetime = FieldInfo(alias="createdAt")
 

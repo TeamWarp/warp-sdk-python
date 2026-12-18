@@ -4,8 +4,6 @@ from __future__ import annotations
 
 import httpx
 
-from typing import Optional
-
 from ..._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
 from ..._utils import path_template, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
@@ -49,19 +47,20 @@ class PayRatesResource(SyncAPIResource):
     def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        worker_id: Optional[str] | Omit = omit,
-        effective_on_or_after: Optional[str] | Omit = omit,
-        effective_before: Optional[str] | Omit = omit,
-        type: Optional[PublicPayRateType] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        worker_id: str | Omit = omit,
+        effective_on_or_after: str | Omit = omit,
+        effective_before: str | Omit = omit,
+        type: PublicPayRateType | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PayRateListResponse:
         """
         List pay rates visible to the API key. Results may be filtered by worker, effective start date, or regular/additional type. US and global worker rates require their corresponding compensation read scopes.
@@ -78,15 +77,14 @@ class PayRatesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PayRateListResponse: Success
 
         Example:
             ```python
-            pay_rate = client.pay_rates.list(
-                limit="limit",
-            )
+            pay_rate = client.pay_rates.list()
             ```
         """
         return self._get(
@@ -96,6 +94,7 @@ class PayRatesResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {
                         "limit": limit,
@@ -122,6 +121,7 @@ class PayRatesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PublicPayRate:
         """
         Get a specific pay rate by id. The API key must have the compensation read scope corresponding to the worker.
@@ -132,6 +132,7 @@ class PayRatesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PublicPayRate
@@ -148,7 +149,11 @@ class PayRatesResource(SyncAPIResource):
         return self._get(
             path_template("/v1/pay_rates/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PublicPayRate,
         )
@@ -170,19 +175,20 @@ class AsyncPayRatesResource(AsyncAPIResource):
     async def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        worker_id: Optional[str] | Omit = omit,
-        effective_on_or_after: Optional[str] | Omit = omit,
-        effective_before: Optional[str] | Omit = omit,
-        type: Optional[PublicPayRateType] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        worker_id: str | Omit = omit,
+        effective_on_or_after: str | Omit = omit,
+        effective_before: str | Omit = omit,
+        type: PublicPayRateType | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PayRateListResponse:
         """
         List pay rates visible to the API key. Results may be filtered by worker, effective start date, or regular/additional type. US and global worker rates require their corresponding compensation read scopes.
@@ -199,15 +205,14 @@ class AsyncPayRatesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PayRateListResponse: Success
 
         Example:
             ```python
-            pay_rate = await client.pay_rates.list(
-                limit="limit",
-            )
+            pay_rate = await client.pay_rates.list()
             ```
         """
         return await self._get(
@@ -217,6 +222,7 @@ class AsyncPayRatesResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {
                         "limit": limit,
@@ -243,6 +249,7 @@ class AsyncPayRatesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PublicPayRate:
         """
         Get a specific pay rate by id. The API key must have the compensation read scope corresponding to the worker.
@@ -253,6 +260,7 @@ class AsyncPayRatesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PublicPayRate
@@ -269,7 +277,11 @@ class AsyncPayRatesResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/pay_rates/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PublicPayRate,
         )
