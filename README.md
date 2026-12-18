@@ -82,7 +82,7 @@ Pass credentials to the generated client constructor. Environment variables are 
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `api_key` | `str \| None` | - | Credential for the apiKey scheme. Defaults to WARP_API_KEY. |
+| `api_key` | `str \| AuthTokenProvider \| None` | - | Credential for the apiKey scheme. Defaults to WARP_API_KEY. |
 
 Declared schemes:
 
@@ -123,7 +123,7 @@ client = Warp(
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `api_key` | `str \| None` | `os.environ.get("WARP_API_KEY")` | Credential for the apiKey scheme. |
+| `api_key` | `str \| AuthTokenProvider \| None` | `os.environ.get("WARP_API_KEY")` | Credential for the apiKey scheme. |
 | `base_url` | `str \| httpx.URL \| None` | - | Override the default API base URL. |
 | `timeout` | `float \| Timeout \| None` | `60.0` | Maximum time in seconds to wait for a response before aborting a request. |
 | `max_retries` | `int` | `2` | Number of retries for temporary failures. |

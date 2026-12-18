@@ -19,6 +19,7 @@ from ._types import (
     Transport,
     ProxiesTypes,
     RequestOptions,
+    AuthTokenProvider,
     not_given,
 )
 from ._utils import is_given, is_mapping_t, get_async_library
@@ -77,13 +78,13 @@ __all__ = ["Warp", "AsyncWarp", "Client", "AsyncClient", "Timeout", "Transport",
 
 class Warp(SyncAPIClient):
     # client options
-    api_key: str
+    _api_key_credential: str | AuthTokenProvider
     webhook_secret: str | None
 
     def __init__(
         self,
         *,
-        api_key: str | None = None,
+        api_key: str | AuthTokenProvider | None = None,
         webhook_secret: str | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
@@ -121,7 +122,7 @@ class Warp(SyncAPIClient):
             raise WarpError(
                 "The api_key client option must be set either by passing api_key to the client or by setting the WARP_API_KEY environment variable"
             )
-        self.api_key = api_key
+        self._api_key_credential = api_key
         if webhook_secret is None:
             webhook_secret = os.environ.get("WARP_WEBHOOK_SECRET")
         self.webhook_secret = webhook_secret
@@ -256,6 +257,22 @@ class Warp(SyncAPIClient):
         return Querystring(array_format="comma")
 
     @property
+    def api_key(self) -> str:
+        """The `api_key` credential: the string given, or what its token provider returns now."""
+        value = self._resolve_credential("api_key", self._api_key_credential)
+        if value is None:
+            raise TypeError("The `api_key` token provider returned None")
+        return value
+
+    @api_key.setter
+    def api_key(self, value: str | AuthTokenProvider) -> None:
+        self._api_key_credential = value
+
+    @api_key.deleter
+    def api_key(self) -> None:
+        del self._api_key_credential
+
+    @property
     @override
     def auth_headers(self) -> dict[str, str]:
         return {
@@ -288,7 +305,7 @@ class Warp(SyncAPIClient):
 
     @property
     def _api_key_header_auth(self) -> dict[str, str]:
-        value = self.api_key
+        value = self._resolve_credential("api_key", self._api_key_credential)
         if value is None:
             return {}
         return {"x-api-key": value}
@@ -319,7 +336,7 @@ class Warp(SyncAPIClient):
     def copy(
         self,
         *,
-        api_key: str | None = None,
+        api_key: str | AuthTokenProvider | None = None,
         webhook_secret: str | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
@@ -349,7 +366,7 @@ class Warp(SyncAPIClient):
             params = set_default_query
         http_client = http_client or self._client
         return self.__class__(
-            api_key=api_key or self.api_key,
+            api_key=api_key or self._api_key_credential,
             webhook_secret=webhook_secret or self.webhook_secret,
             base_url=base_url or self.base_url,
             timeout=self.timeout if isinstance(timeout, NotGiven) else timeout,
@@ -388,13 +405,13 @@ class Warp(SyncAPIClient):
 
 class AsyncWarp(AsyncAPIClient):
     # client options
-    api_key: str
+    _api_key_credential: str | AuthTokenProvider
     webhook_secret: str | None
 
     def __init__(
         self,
         *,
-        api_key: str | None = None,
+        api_key: str | AuthTokenProvider | None = None,
         webhook_secret: str | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
@@ -432,7 +449,7 @@ class AsyncWarp(AsyncAPIClient):
             raise WarpError(
                 "The api_key client option must be set either by passing api_key to the client or by setting the WARP_API_KEY environment variable"
             )
-        self.api_key = api_key
+        self._api_key_credential = api_key
         if webhook_secret is None:
             webhook_secret = os.environ.get("WARP_WEBHOOK_SECRET")
         self.webhook_secret = webhook_secret
@@ -567,6 +584,22 @@ class AsyncWarp(AsyncAPIClient):
         return Querystring(array_format="comma")
 
     @property
+    def api_key(self) -> str:
+        """The `api_key` credential: the string given, or what its token provider returns now."""
+        value = self._resolve_credential("api_key", self._api_key_credential)
+        if value is None:
+            raise TypeError("The `api_key` token provider returned None")
+        return value
+
+    @api_key.setter
+    def api_key(self, value: str | AuthTokenProvider) -> None:
+        self._api_key_credential = value
+
+    @api_key.deleter
+    def api_key(self) -> None:
+        del self._api_key_credential
+
+    @property
     @override
     def auth_headers(self) -> dict[str, str]:
         return {
@@ -599,7 +632,7 @@ class AsyncWarp(AsyncAPIClient):
 
     @property
     def _api_key_header_auth(self) -> dict[str, str]:
-        value = self.api_key
+        value = self._resolve_credential("api_key", self._api_key_credential)
         if value is None:
             return {}
         return {"x-api-key": value}
@@ -630,7 +663,7 @@ class AsyncWarp(AsyncAPIClient):
     def copy(
         self,
         *,
-        api_key: str | None = None,
+        api_key: str | AuthTokenProvider | None = None,
         webhook_secret: str | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
@@ -660,7 +693,7 @@ class AsyncWarp(AsyncAPIClient):
             params = set_default_query
         http_client = http_client or self._client
         return self.__class__(
-            api_key=api_key or self.api_key,
+            api_key=api_key or self._api_key_credential,
             webhook_secret=webhook_secret or self.webhook_secret,
             base_url=base_url or self.base_url,
             timeout=self.timeout if isinstance(timeout, NotGiven) else timeout,
