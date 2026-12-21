@@ -10,8 +10,8 @@ from ..._utils import PropertyInfo
 __all__ = [
     "DeductionCreateParams",
     "Plan",
-    "PlanUnionMember0",
-    "PlanUnionMember1",
+    "PlanHealthPlan",
+    "PlanRetirementPlan",
     "Calculation",
     "CalculationFixedAmountBenefitInput",
     "CalculationFixedAmountBenefitInputEmployeeContribution",
@@ -263,18 +263,18 @@ class CalculationFixedAmountBenefitInput(TypedDict, total=False):
 Calculation: TypeAlias = Union[CalculationFixedAmountBenefitInput, CalculationPercentageBenefitInput]
 
 
-class PlanUnionMember1(TypedDict, total=False):
+class PlanRetirementPlan(TypedDict, total=False):
     type: Required[Literal["retirement_plan"]]
 
     id: Required[str]
     """The tag of a company retirement plan."""
 
 
-class PlanUnionMember0(TypedDict, total=False):
+class PlanHealthPlan(TypedDict, total=False):
     type: Required[Literal["health_plan"]]
 
     id: Required[str]
     """The tag of a company health plan."""
 
 
-Plan: TypeAlias = Union[PlanUnionMember0, PlanUnionMember1]
+Plan: TypeAlias = Union[PlanHealthPlan, PlanRetirementPlan]
