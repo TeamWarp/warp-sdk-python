@@ -11,14 +11,14 @@ from .._utils import PropertyInfo
 __all__ = [
     "CustomFieldUpsertValueParams",
     "Value",
-    "ValueUnionMember0",
-    "ValueUnionMember1",
-    "ValueUnionMember2",
-    "ValueUnionMember3",
-    "ValueUnionMember4",
-    "ValueUnionMember5",
-    "ValueUnionMember6",
-    "ValueUnionMember7",
+    "ValueText",
+    "ValueNumber",
+    "ValueDate",
+    "ValueBoolean",
+    "ValueCurrency",
+    "ValuePercentage",
+    "ValueSelect",
+    "ValueMultiSelect",
 ]
 
 
@@ -32,26 +32,26 @@ class CustomFieldUpsertValueParams(TypedDict, total=False):
     value: Required[Value]
 
 
-class ValueUnionMember7(TypedDict, total=False):
+class ValueMultiSelect(TypedDict, total=False):
     type: Required[Literal["multi_select"]]
 
     option_ids: Required[Annotated[SequenceNotStr[str], PropertyInfo(alias="optionIds")]]
 
 
-class ValueUnionMember6(TypedDict, total=False):
+class ValueSelect(TypedDict, total=False):
     type: Required[Literal["select"]]
 
     option_id: Required[Annotated[str, PropertyInfo(alias="optionId")]]
     """The tag of a company custom worker field option."""
 
 
-class ValueUnionMember5(TypedDict, total=False):
+class ValuePercentage(TypedDict, total=False):
     type: Required[Literal["percentage"]]
 
     value: Required[Union[float, Literal["Infinity", "-Infinity", "NaN"]]]
 
 
-class ValueUnionMember4(TypedDict, total=False):
+class ValueCurrency(TypedDict, total=False):
     type: Required[Literal["currency"]]
 
     amount: Required[int]
@@ -127,37 +127,30 @@ class ValueUnionMember4(TypedDict, total=False):
     ]
 
 
-class ValueUnionMember3(TypedDict, total=False):
+class ValueBoolean(TypedDict, total=False):
     type: Required[Literal["boolean"]]
 
     value: Required[bool]
 
 
-class ValueUnionMember2(TypedDict, total=False):
+class ValueDate(TypedDict, total=False):
     type: Required[Literal["date"]]
 
     value: Required[str]
 
 
-class ValueUnionMember1(TypedDict, total=False):
+class ValueNumber(TypedDict, total=False):
     type: Required[Literal["number"]]
 
     value: Required[Union[float, Literal["Infinity", "-Infinity", "NaN"]]]
 
 
-class ValueUnionMember0(TypedDict, total=False):
+class ValueText(TypedDict, total=False):
     type: Required[Literal["text"]]
 
     value: Required[str]
 
 
 Value: TypeAlias = Union[
-    ValueUnionMember0,
-    ValueUnionMember1,
-    ValueUnionMember2,
-    ValueUnionMember3,
-    ValueUnionMember4,
-    ValueUnionMember5,
-    ValueUnionMember6,
-    ValueUnionMember7,
+    ValueText, ValueNumber, ValueDate, ValueBoolean, ValueCurrency, ValuePercentage, ValueSelect, ValueMultiSelect
 ]
