@@ -16,85 +16,7 @@ from .public_payroll_detail_totals import PublicPayrollDetailTotals
 from .public_payroll_funding_method import PublicPayrollFundingMethod
 from .public_payroll_timeline import PublicPayrollTimeline
 
-__all__ = [
-    "PublicPayrollDetail",
-    "Type",
-    "Subtype",
-    "Status",
-    "FundingCurrency",
-    "PayPeriod",
-    "Totals",
-    "FundingMethod",
-    "Timeline",
-]
-
-
-class Timeline(BaseModel):
-    approved_at: Optional[str] = FieldInfo(alias="approvedAt", default=None)
-
-
-class FundingMethod(BaseModel):
-    pass
-
-
-class Totals(BaseModel):
-    cash_requirement: Optional[object] = FieldInfo(alias="cashRequirement", default=None)
-    """The provider-reported amount the employer must fund for the payroll, when available."""
-
-    gross_pay: object = FieldInfo(alias="grossPay")
-    """Gross earnings before worker taxes, deductions, and benefit contributions. Reimbursements are reported separately."""
-
-    net_pay: Optional[object] = FieldInfo(alias="netPay", default=None)
-    """The provider-calculated amount to send for workers: gross pay plus reimbursements, less worker taxes, deductions, and benefit contributions. It excludes payment execution fees and may differ from recomputed totals because of provider and FX rounding. Null when any paycheck net pay is not yet known."""
-
-    reimbursements: object
-    """Amounts reimbursed to workers in addition to gross pay. Reimbursements increase net pay and employer cost."""
-
-    worker_taxes: object = FieldInfo(alias="workerTaxes")
-    """Payroll taxes withheld from worker pay, reducing net pay."""
-
-    employer_taxes: object = FieldInfo(alias="employerTaxes")
-    """Payroll taxes paid by the employer in addition to gross pay."""
-
-    pre_tax_deductions: object = FieldInfo(alias="preTaxDeductions")
-    """Non-benefit amounts deducted from worker pay before taxes, reducing taxable pay and net pay."""
-
-    post_tax_deductions: object = FieldInfo(alias="postTaxDeductions")
-    """Non-benefit amounts deducted from worker pay after taxes, reducing net pay."""
-
-    worker_benefit_contributions: object = FieldInfo(alias="workerBenefitContributions")
-    """Amounts workers pay toward benefits, deducted from their pay."""
-
-    employer_benefit_contributions: object = FieldInfo(alias="employerBenefitContributions")
-    """Amounts the employer pays toward worker benefits in addition to gross pay."""
-
-    transaction_fees: object = FieldInfo(alias="transactionFees")
-    """Banking and transaction fees paid by the employer to fund and pay the payroll."""
-
-    total_cost: object = FieldInfo(alias="totalCost")
-    """The employer's total payroll cost: gross pay, reimbursements, employer taxes, employer benefit contributions, and transaction fees."""
-
-
-class PayPeriod(BaseModel):
-    start_date: str = FieldInfo(alias="startDate")
-
-    end_date: str = FieldInfo(alias="endDate")
-
-
-class FundingCurrency(BaseModel):
-    pass
-
-
-class Status(BaseModel):
-    pass
-
-
-class Subtype(BaseModel):
-    pass
-
-
-class Type(BaseModel):
-    pass
+__all__ = ["PublicPayrollDetail"]
 
 
 class PublicPayrollDetail(BaseModel):
@@ -103,17 +25,22 @@ class PublicPayrollDetail(BaseModel):
     id: str
     """The tag of the payroll."""
 
-    type: Type
+    type: PublicPayrollType
+    """Whether this payroll is calculated through US or global payroll."""
 
-    subtype: Subtype
+    subtype: PublicPayrollSubtype
+    """The business purpose of this payroll."""
 
-    status: Status
+    status: PublicPayrollStatus
+    """The current processing status of this payroll."""
 
-    funding_currency: FundingCurrency = FieldInfo(alias="fundingCurrency")
+    funding_currency: PublicPayrollCurrency = FieldInfo(alias="fundingCurrency")
+    """The currency the employer uses to fund the payroll. Every amount in totals uses this currency."""
 
     payday: str
 
-    pay_period: PayPeriod = FieldInfo(alias="payPeriod")
+    pay_period: PublicPayPeriod = FieldInfo(alias="payPeriod")
+    """The inclusive work period covered by this payroll."""
 
     pay_frequency: Optional[PublicPayFrequency] = FieldInfo(alias="payFrequency", default=None)
     """The cadence at which workers are paid."""
@@ -124,10 +51,13 @@ class PublicPayrollDetail(BaseModel):
 
     paycheck_count: int = FieldInfo(alias="paycheckCount")
 
-    totals: Totals
+    totals: PublicPayrollDetailTotals
+    """Employer-facing payroll totals and the provider-reported cash requirement."""
 
-    funding_method: FundingMethod = FieldInfo(alias="fundingMethod")
+    funding_method: PublicPayrollFundingMethod = FieldInfo(alias="fundingMethod")
+    """How the employer funds this payroll."""
 
     reopen_deadline: Optional[str] = FieldInfo(alias="reopenDeadline", default=None)
 
-    timeline: Timeline
+    timeline: PublicPayrollTimeline
+    """Approval timing for this payroll."""

@@ -40,18 +40,19 @@ class OffersResource(SyncAPIResource):
     def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        statuses: Optional[List[Literal["draft", "sent", "accepted", "void", "expired"]]] | Omit = omit,
-        worker_types: Optional[List[Literal["employee", "us_contractor", "global_contractor"]]] | Omit = omit,
-        candidate_email: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        statuses: List[Literal["draft", "sent", "accepted", "void", "expired"]] | Omit = omit,
+        worker_types: List[Literal["employee", "us_contractor", "global_contractor", "eor_employee"]] | Omit = omit,
+        candidate_email: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OfferListResponse:
         """
         List the candidate offers for your company.
@@ -67,15 +68,14 @@ class OffersResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OfferListResponse: Success
 
         Example:
             ```python
-            offer = client.offers.list(
-                limit="limit",
-            )
+            offer = client.offers.list()
             ```
         """
         return self._get(
@@ -85,6 +85,7 @@ class OffersResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {
                         "limit": limit,
@@ -119,6 +120,7 @@ class OffersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OfferCreateResponse:
         """
         Create and send a candidate offer. The candidate receives an email with a link to the offer portal.
@@ -138,6 +140,7 @@ class OffersResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OfferCreateResponse: Success
@@ -170,7 +173,11 @@ class OffersResource(SyncAPIResource):
                 offer_create_params.OfferCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=OfferCreateResponse,
         )
@@ -187,6 +194,7 @@ class OffersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OfferVoidResponse:
         """
         Void a previously sent offer. Only sent offers can be voided.
@@ -199,6 +207,7 @@ class OffersResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OfferVoidResponse: Success
@@ -223,7 +232,11 @@ class OffersResource(SyncAPIResource):
                 offer_void_params.OfferVoidParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=OfferVoidResponse,
         )
@@ -239,6 +252,7 @@ class OffersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OfferExtendDeadlineResponse:
         """
         Extend the expiration deadline of a sent offer.
@@ -250,6 +264,7 @@ class OffersResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OfferExtendDeadlineResponse: Success
@@ -271,7 +286,11 @@ class OffersResource(SyncAPIResource):
                 offer_extend_deadline_params.OfferExtendDeadlineParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=OfferExtendDeadlineResponse,
         )
@@ -286,6 +305,7 @@ class OffersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OfferResendResponse:
         """
         Resend the offer email to the candidate for a sent offer.
@@ -296,6 +316,7 @@ class OffersResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OfferResendResponse: Success
@@ -312,7 +333,11 @@ class OffersResource(SyncAPIResource):
         return self._post(
             path_template("/v1/offers/{id}/resend", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=OfferResendResponse,
         )
@@ -330,18 +355,19 @@ class AsyncOffersResource(AsyncAPIResource):
     async def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        statuses: Optional[List[Literal["draft", "sent", "accepted", "void", "expired"]]] | Omit = omit,
-        worker_types: Optional[List[Literal["employee", "us_contractor", "global_contractor"]]] | Omit = omit,
-        candidate_email: Optional[str] | Omit = omit,
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        statuses: List[Literal["draft", "sent", "accepted", "void", "expired"]] | Omit = omit,
+        worker_types: List[Literal["employee", "us_contractor", "global_contractor", "eor_employee"]] | Omit = omit,
+        candidate_email: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OfferListResponse:
         """
         List the candidate offers for your company.
@@ -357,15 +383,14 @@ class AsyncOffersResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OfferListResponse: Success
 
         Example:
             ```python
-            offer = await client.offers.list(
-                limit="limit",
-            )
+            offer = await client.offers.list()
             ```
         """
         return await self._get(
@@ -375,6 +400,7 @@ class AsyncOffersResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {
                         "limit": limit,
@@ -409,6 +435,7 @@ class AsyncOffersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OfferCreateResponse:
         """
         Create and send a candidate offer. The candidate receives an email with a link to the offer portal.
@@ -428,6 +455,7 @@ class AsyncOffersResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OfferCreateResponse: Success
@@ -460,7 +488,11 @@ class AsyncOffersResource(AsyncAPIResource):
                 offer_create_params.OfferCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=OfferCreateResponse,
         )
@@ -477,6 +509,7 @@ class AsyncOffersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OfferVoidResponse:
         """
         Void a previously sent offer. Only sent offers can be voided.
@@ -489,6 +522,7 @@ class AsyncOffersResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OfferVoidResponse: Success
@@ -513,7 +547,11 @@ class AsyncOffersResource(AsyncAPIResource):
                 offer_void_params.OfferVoidParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=OfferVoidResponse,
         )
@@ -529,6 +567,7 @@ class AsyncOffersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OfferExtendDeadlineResponse:
         """
         Extend the expiration deadline of a sent offer.
@@ -540,6 +579,7 @@ class AsyncOffersResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OfferExtendDeadlineResponse: Success
@@ -561,7 +601,11 @@ class AsyncOffersResource(AsyncAPIResource):
                 offer_extend_deadline_params.OfferExtendDeadlineParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=OfferExtendDeadlineResponse,
         )
@@ -576,6 +620,7 @@ class AsyncOffersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OfferResendResponse:
         """
         Resend the offer email to the candidate for a sent offer.
@@ -586,6 +631,7 @@ class AsyncOffersResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OfferResendResponse: Success
@@ -602,7 +648,11 @@ class AsyncOffersResource(AsyncAPIResource):
         return await self._post(
             path_template("/v1/offers/{id}/resend", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=OfferResendResponse,
         )

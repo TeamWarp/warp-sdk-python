@@ -2,8 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Optional
-from typing_extensions import Annotated, Required, TypedDict
+from typing_extensions import Annotated, TypedDict
 
 from .._utils import PropertyInfo
 
@@ -11,10 +10,10 @@ __all__ = ["DepartmentListParams"]
 
 
 class DepartmentListParams(TypedDict, total=False):
-    limit: Required[Optional[str]]
+    limit: str
 
-    after_id: Annotated[Optional[str], PropertyInfo(alias="afterId")]
+    after_id: Annotated[str, PropertyInfo(alias="afterId")]
     """The unique public id of the department"""
 
-    before_id: Annotated[Optional[str], PropertyInfo(alias="beforeId")]
+    before_id: Annotated[str, PropertyInfo(alias="beforeId")]
     """The unique public id of the department"""

@@ -11,14 +11,14 @@ from .._utils import PropertyInfo
 __all__ = [
     "CustomFieldUpsertValueParams",
     "Value",
-    "Value2",
-    "Value3",
-    "Value4",
-    "Value5",
-    "Value6",
-    "Value7",
-    "Value8",
-    "Value9",
+    "ValueText",
+    "ValueNumber",
+    "ValueDate",
+    "ValueBoolean",
+    "ValueCurrency",
+    "ValuePercentage",
+    "ValueSelect",
+    "ValueMultiSelect",
 ]
 
 
@@ -32,26 +32,26 @@ class CustomFieldUpsertValueParams(TypedDict, total=False):
     value: Required[Value]
 
 
-class Value9(TypedDict, total=False):
+class ValueMultiSelect(TypedDict, total=False):
     type: Required[Literal["multi_select"]]
 
     option_ids: Required[Annotated[SequenceNotStr[str], PropertyInfo(alias="optionIds")]]
 
 
-class Value8(TypedDict, total=False):
+class ValueSelect(TypedDict, total=False):
     type: Required[Literal["select"]]
 
     option_id: Required[Annotated[str, PropertyInfo(alias="optionId")]]
     """The tag of a company custom worker field option."""
 
 
-class Value7(TypedDict, total=False):
+class ValuePercentage(TypedDict, total=False):
     type: Required[Literal["percentage"]]
 
     value: Required[Union[float, Literal["Infinity", "-Infinity", "NaN"]]]
 
 
-class Value6(TypedDict, total=False):
+class ValueCurrency(TypedDict, total=False):
     type: Required[Literal["currency"]]
 
     amount: Required[int]
@@ -127,28 +127,30 @@ class Value6(TypedDict, total=False):
     ]
 
 
-class Value5(TypedDict, total=False):
+class ValueBoolean(TypedDict, total=False):
     type: Required[Literal["boolean"]]
 
     value: Required[bool]
 
 
-class Value4(TypedDict, total=False):
+class ValueDate(TypedDict, total=False):
     type: Required[Literal["date"]]
 
     value: Required[str]
 
 
-class Value3(TypedDict, total=False):
+class ValueNumber(TypedDict, total=False):
     type: Required[Literal["number"]]
 
     value: Required[Union[float, Literal["Infinity", "-Infinity", "NaN"]]]
 
 
-class Value2(TypedDict, total=False):
+class ValueText(TypedDict, total=False):
     type: Required[Literal["text"]]
 
     value: Required[str]
 
 
-Value: TypeAlias = Union[Value2, Value3, Value4, Value5, Value6, Value7, Value8, Value9]
+Value: TypeAlias = Union[
+    ValueText, ValueNumber, ValueDate, ValueBoolean, ValueCurrency, ValuePercentage, ValueSelect, ValueMultiSelect
+]

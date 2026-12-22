@@ -3,7 +3,7 @@
 import typing as _t
 
 from . import types
-from ._types import NOT_GIVEN, Omit, NoneType, NotGiven, Transport, ProxiesTypes, omit, not_given
+from ._types import NOT_GIVEN, Omit, NoneType, NotGiven, Transport, ProxiesTypes, omit, not_given, AuthTokenProvider
 from ._utils import file_from_path
 from ._client import Client, Stream, Warp, Timeout, Transport, AsyncClient, AsyncStream, AsyncWarp, RequestOptions
 from ._models import BaseModel
@@ -27,6 +27,8 @@ from ._exceptions import (
     APIResponseValidationError,
     APIWebhookValidationError,
     WebhookVerificationError,
+    WebhookMissingHeadersError,
+    EmptyWebhookSecretError,
 )
 from ._base_client import DefaultHttpxClient, DefaultAioHttpClient, DefaultAsyncHttpxClient
 from ._utils._logs import setup_logging as _setup_logging
@@ -43,6 +45,7 @@ __all__ = [
     "not_given",
     "Omit",
     "omit",
+    "AuthTokenProvider",
     "WarpError",
     "APIError",
     "APIStatusError",
@@ -51,6 +54,8 @@ __all__ = [
     "APIResponseValidationError",
     "APIWebhookValidationError",
     "WebhookVerificationError",
+    "WebhookMissingHeadersError",
+    "EmptyWebhookSecretError",
     "BadRequestError",
     "AuthenticationError",
     "PermissionDeniedError",

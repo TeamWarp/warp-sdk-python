@@ -7,22 +7,16 @@ from .._models import BaseModel
 from .public_hourly_rate_amount import PublicHourlyRateAmount
 from .public_payroll_currency import PublicPayrollCurrency
 
-__all__ = ["PublicHourlyRate", "Amount", "Currency"]
-
-
-class Currency(BaseModel):
-    pass
-
-
-class Amount(BaseModel):
-    pass
+__all__ = ["PublicHourlyRate"]
 
 
 class PublicHourlyRate(BaseModel):
     """A non-negative major-unit hourly rate. The earning amount remains authoritative."""
 
-    amount: Amount
+    amount: PublicHourlyRateAmount
+    """The exact hourly rate in major currency units. This is a decimal string because rates may carry sub-minor-unit precision."""
 
-    currency: Currency
+    currency: PublicPayrollCurrency
+    """The currency of the hourly rate."""
 
     per: Literal["hour"]

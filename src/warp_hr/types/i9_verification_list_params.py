@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from typing import List, Optional
-from typing_extensions import Annotated, Literal, Required, TypedDict
+from typing import List
+from typing_extensions import Annotated, Literal, TypedDict
 from .._types import SequenceNotStr
 
 from .._utils import PropertyInfo
@@ -12,16 +12,16 @@ __all__ = ["I9VerificationListParams"]
 
 
 class I9VerificationListParams(TypedDict, total=False):
-    limit: Required[Optional[str]]
+    limit: str
 
-    after_id: Annotated[Optional[str], PropertyInfo(alias="afterId")]
+    after_id: Annotated[str, PropertyInfo(alias="afterId")]
     """The tag of the i9 verification."""
 
-    before_id: Annotated[Optional[str], PropertyInfo(alias="beforeId")]
+    before_id: Annotated[str, PropertyInfo(alias="beforeId")]
     """The tag of the i9 verification."""
 
-    worker_ids: Annotated[Optional[SequenceNotStr[str]], PropertyInfo(alias="workerIds")]
+    worker_ids: Annotated[SequenceNotStr[str], PropertyInfo(alias="workerIds")]
     """Worker IDs to include, supplied as repeated parameters. Omit for all workers. Unknown or foreign IDs contribute no matches."""
 
-    statuses: Optional[List[Literal["not_started", "awaiting_worker", "awaiting_admin", "verified"]]]
+    statuses: List[Literal["not_started", "awaiting_worker", "awaiting_admin", "verified"]]
     """Statuses to include, supplied as repeated parameters. Omit for all workflow states."""

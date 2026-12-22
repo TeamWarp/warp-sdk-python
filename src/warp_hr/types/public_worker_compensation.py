@@ -8,11 +8,7 @@ from .._models import BaseModel
 
 from .public_pay_rate_per import PublicPayRatePer
 
-__all__ = ["PublicWorkerCompensation", "Per"]
-
-
-class Per(BaseModel):
-    pass
+__all__ = ["PublicWorkerCompensation"]
 
 
 class PublicWorkerCompensation(BaseModel):
@@ -21,7 +17,8 @@ class PublicWorkerCompensation(BaseModel):
     pay_rate_id: str = FieldInfo(alias="payRateId")
     """The tag of the pay rate."""
 
-    per: Per
+    per: PublicPayRatePer
+    """The period represented by the pay rate amount."""
 
     amount: int
     """minor units — cents, e.g. 2345 for $23.45"""

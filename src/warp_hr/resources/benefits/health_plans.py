@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import httpx
 
-from typing import List, Optional
+from typing import List
 from typing_extensions import Literal
 from ..._types import SequenceNotStr
 
@@ -39,33 +39,34 @@ class HealthPlansResource(SyncAPIResource):
     def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        types: Optional[
-            List[
-                Literal[
-                    "medical",
-                    "dental",
-                    "vision",
-                    "life",
-                    "short_term_disability",
-                    "long_term_disability",
-                    "accident",
-                    "critical_illness",
-                    "hospital",
-                ]
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        types: List[
+            Literal[
+                "medical",
+                "dental",
+                "vision",
+                "life",
+                "short_term_disability",
+                "long_term_disability",
+                "accident",
+                "critical_illness",
+                "hospital",
+                "voluntary_life",
+                "miscellaneous",
             ]
         ]
         | Omit = omit,
-        statuses: Optional[List[PublicHealthPlanStatus]],
-        carrier_ids: Optional[SequenceNotStr[str]] | Omit = omit,
+        statuses: List[PublicHealthPlanStatus] | Omit = omit,
+        carrier_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> HealthPlanListResponse:
         """
         List company health plans. Defaults to active plans. A plan whose effectiveEndDate has elapsed is reported and filtered as terminated.
@@ -81,16 +82,14 @@ class HealthPlansResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             HealthPlanListResponse: Success
 
         Example:
             ```python
-            health_plan = client.benefits.health_plans.list(
-                limit="limit",
-                statuses=["active"],
-            )
+            health_plan = client.benefits.health_plans.list()
             ```
         """
         return self._get(
@@ -100,6 +99,7 @@ class HealthPlansResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {
                         "limit": limit,
@@ -125,6 +125,7 @@ class HealthPlansResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PublicHealthPlan:
         """
         Get a publicly visible company health plan by id.
@@ -135,6 +136,7 @@ class HealthPlansResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PublicHealthPlan
@@ -151,7 +153,11 @@ class HealthPlansResource(SyncAPIResource):
         return self._get(
             path_template("/v1/benefits/health_plans/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PublicHealthPlan,
         )
@@ -169,33 +175,34 @@ class AsyncHealthPlansResource(AsyncAPIResource):
     async def list(
         self,
         *,
-        limit: Optional[str],
-        after_id: Optional[str] | Omit = omit,
-        before_id: Optional[str] | Omit = omit,
-        types: Optional[
-            List[
-                Literal[
-                    "medical",
-                    "dental",
-                    "vision",
-                    "life",
-                    "short_term_disability",
-                    "long_term_disability",
-                    "accident",
-                    "critical_illness",
-                    "hospital",
-                ]
+        limit: str | Omit = omit,
+        after_id: str | Omit = omit,
+        before_id: str | Omit = omit,
+        types: List[
+            Literal[
+                "medical",
+                "dental",
+                "vision",
+                "life",
+                "short_term_disability",
+                "long_term_disability",
+                "accident",
+                "critical_illness",
+                "hospital",
+                "voluntary_life",
+                "miscellaneous",
             ]
         ]
         | Omit = omit,
-        statuses: Optional[List[PublicHealthPlanStatus]],
-        carrier_ids: Optional[SequenceNotStr[str]] | Omit = omit,
+        statuses: List[PublicHealthPlanStatus] | Omit = omit,
+        carrier_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> HealthPlanListResponse:
         """
         List company health plans. Defaults to active plans. A plan whose effectiveEndDate has elapsed is reported and filtered as terminated.
@@ -211,16 +218,14 @@ class AsyncHealthPlansResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             HealthPlanListResponse: Success
 
         Example:
             ```python
-            health_plan = await client.benefits.health_plans.list(
-                limit="limit",
-                statuses=["active"],
-            )
+            health_plan = await client.benefits.health_plans.list()
             ```
         """
         return await self._get(
@@ -230,6 +235,7 @@ class AsyncHealthPlansResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {
                         "limit": limit,
@@ -255,6 +261,7 @@ class AsyncHealthPlansResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PublicHealthPlan:
         """
         Get a publicly visible company health plan by id.
@@ -265,6 +272,7 @@ class AsyncHealthPlansResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PublicHealthPlan
@@ -281,7 +289,11 @@ class AsyncHealthPlansResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/benefits/health_plans/{id}", **{"id": id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PublicHealthPlan,
         )

@@ -2,8 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Optional
-from typing_extensions import Annotated, Required, TypedDict
+from typing_extensions import Annotated, TypedDict
 
 from .._utils import PropertyInfo
 
@@ -13,22 +12,22 @@ __all__ = ["PayRateListParams"]
 
 
 class PayRateListParams(TypedDict, total=False):
-    limit: Required[Optional[str]]
+    limit: str
 
-    after_id: Annotated[Optional[str], PropertyInfo(alias="afterId")]
+    after_id: Annotated[str, PropertyInfo(alias="afterId")]
     """The tag of the pay rate."""
 
-    before_id: Annotated[Optional[str], PropertyInfo(alias="beforeId")]
+    before_id: Annotated[str, PropertyInfo(alias="beforeId")]
     """The tag of the pay rate."""
 
-    worker_id: Annotated[Optional[str], PropertyInfo(alias="workerId")]
+    worker_id: Annotated[str, PropertyInfo(alias="workerId")]
     """Only return pay rates assigned to this worker."""
 
-    effective_on_or_after: Annotated[Optional[str], PropertyInfo(alias="effectiveOnOrAfter")]
+    effective_on_or_after: Annotated[str, PropertyInfo(alias="effectiveOnOrAfter")]
     """Only return pay rates whose effective start date is on or after this date."""
 
-    effective_before: Annotated[Optional[str], PropertyInfo(alias="effectiveBefore")]
+    effective_before: Annotated[str, PropertyInfo(alias="effectiveBefore")]
     """Only return pay rates whose effective start date is before this date."""
 
-    type: Optional[PublicPayRateType]
+    type: PublicPayRateType
     """Only return regular or additional pay rates of this type."""
